@@ -1,0 +1,304 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// Every demo visitor gets one workspace. Everything below hangs off it and is
+// removed with it, so expiry is a single delete.
+model Workspace {
+  id             String   @id @default(uuid()) @db.Uuid
+  tokenHash      String   @unique
+  mcpTokenHash   String   @unique
+  actorId        String
+  accountingMode String   @default("timeout_after_save")
+  createdAt      DateTime @default(now())
+  expiresAt      DateTime
+
+  suppliers          Supplier[]
+  purchaseOrders     PurchaseOrder[]
+  receipts           GoodsReceipt[]
+  bills              Bill[]
+  invoices           Invoice[]
+  auditEvents        AuditEvent[]
+  accountingBills    AccountingBill[]
+  accountingRequests AccountingRequest[]
+
+  @@index([expiresAt])
+}
+
+model Supplier {
+  workspaceId String @db.Uuid
+  id          String
+  name        String
+  vatNumber   String
+  country     String
+  currency    String
+  bankAccount String
+  phone       String
+  email       String
+
+  workspace Workspace       @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  orders    PurchaseOrder[]
+  bills     Bill[]
+
+  @@id([workspaceId, id])
+}
+
+model PurchaseOrder {
+  workspaceId String   @db.Uuid
+  number      String
+  supplierId  String
+  currency    String
+  orderedOn   DateTime @db.Date
+  requester   String
+
+  workspace Workspace           @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  supplier  Supplier            @relation(fields: [workspaceId, supplierId], references: [workspaceId, id], onDelete: Cascade)
+  lines     PurchaseOrderLine[]
+  receipts  GoodsReceipt[]
+
+  @@id([workspaceId, number])
+  @@index([workspaceId, supplierId])
+}
+
+model PurchaseOrderLine {
+  workspaceId String  @db.Uuid
+  orderNumber String
+  lineNo      Int
+  description String
+  unit        String
+  quantity    Decimal @db.Decimal(12, 3)
+  unitPrice   Decimal @db.Decimal(12, 4)
+  accountCode String
+
+  order PurchaseOrder @relation(fields: [workspaceId, orderNumber], references: [workspaceId, number], onDelete: Cascade)
+
+  @@id([workspaceId, orderNumber, lineNo])
+}
+
+model GoodsReceipt {
+  workspaceId String   @db.Uuid
+  number      String
+  orderNumber String
+  receivedOn  DateTime @db.Date
+  receivedBy  String
+  // [{ lineNo, quantity }], always read and written as a whole.
+  lines       Json
+
+  workspace Workspace     @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  order     PurchaseOrder @relation(fields: [workspaceId, orderNumber], references: [workspaceId, number], onDelete: Cascade)
+
+  @@id([workspaceId, number])
+  @@index([workspaceId, orderNumber])
+}
+
+// Bills already in accounts payable: history, plus whatever this app posts.
+model Bill {
+  id               String   @id @default(uuid()) @db.Uuid
+  workspaceId      String   @db.Uuid
+  supplierId       String
+  invoiceNumber    String
+  normalizedNumber String
+  invoiceDate      DateTime @db.Date
+  currency         String
+  grossMinor       Int
+  orderNumber      String?
+  // [{ lineNo, quantity }] billed against the order.
+  orderLines       Json
+  invoiceId        String?  @unique @db.Uuid
+  externalId       String
+  postedAt         DateTime
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  supplier  Supplier  @relation(fields: [workspaceId, supplierId], references: [workspaceId, id], onDelete: Cascade)
+  invoice   Invoice?  @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+
+  // The database refuses a second bill for the same supplier and number,
+  // whatever the application code believes.
+  @@unique([workspaceId, supplierId, normalizedNumber])
+}
+
+enum InvoiceStatus {
+  NEW
+  READING
+  IN_REVIEW
+  AWAITING_SUPPLIER
+  POSTING
+  POST_FAILED
+  POSTED
+  REJECTED
+}
+
+model Invoice {
+  id          String        @id @default(uuid()) @db.Uuid
+  workspaceId String        @db.Uuid
+  sampleId    String
+  receivedAt  DateTime
+  status      InvoiceStatus @default(NEW)
+  // Optimistic concurrency: every change states the version it was based on.
+  version     Int           @default(1)
+  extraction  Json?
+  supplierId  String?
+  orderNumber String?
+  linePairs   Json?
+  proposal    Json?
+  // Version of the facts the proposal was written against.
+  proposalFactsHash String?
+  statusChangedAt   DateTime @default(now())
+
+  workspace  Workspace         @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  runs       AgentRun[]
+  clearances Clearance[]
+  posting    Posting?
+  messages   SupplierMessage[]
+  bill       Bill?
+
+  @@unique([workspaceId, sampleId])
+}
+
+model AgentRun {
+  id         String    @id @default(uuid()) @db.Uuid
+  invoiceId  String    @db.Uuid
+  mode       String
+  model      String
+  status     String
+  startedAt  DateTime  @default(now())
+  finishedAt DateTime?
+  // Measured on the run itself; for a recorded run, on the original.
+  metrics    Json?
+  error      String?
+
+  invoice Invoice     @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+  steps   AgentStep[]
+
+  @@index([invoiceId, startedAt(sort: Desc)])
+}
+
+model AgentStep {
+  runId      String @db.Uuid
+  index      Int
+  tool       String
+  input      Json
+  output     Json
+  outcome    String
+  durationMs Int
+
+  run AgentRun @relation(fields: [runId], references: [id], onDelete: Cascade)
+
+  @@id([runId, index])
+}
+
+// A person accepting one finding. The fingerprint ties it to the exact facts
+// they saw: if the facts change, the acceptance no longer applies.
+model Clearance {
+  id          String   @id @default(uuid()) @db.Uuid
+  invoiceId   String   @db.Uuid
+  findingKey  String
+  fingerprint String
+  actorId     String
+  note        String
+  createdAt   DateTime @default(now())
+
+  invoice Invoice @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+
+  @@unique([invoiceId, findingKey, fingerprint])
+}
+
+model Posting {
+  id             String   @id @default(uuid()) @db.Uuid
+  invoiceId      String   @unique @db.Uuid
+  idempotencyKey String   @unique
+  entry          Json
+  approvedBy     String
+  approvedAt     DateTime @default(now())
+  externalId     String?
+
+  invoice  Invoice          @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+  attempts PostingAttempt[]
+}
+
+model PostingAttempt {
+  postingId  String   @db.Uuid
+  number     Int
+  outcome    String
+  detail     String
+  startedAt  DateTime
+  durationMs Int
+
+  posting Posting @relation(fields: [postingId], references: [id], onDelete: Cascade)
+
+  @@id([postingId, number])
+}
+
+model SupplierMessage {
+  id         String   @id @default(uuid()) @db.Uuid
+  invoiceId  String   @db.Uuid
+  recipient  String
+  subject    String
+  body       String
+  approvedBy String
+  sentAt     DateTime @default(now())
+
+  invoice Invoice @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+
+  @@index([invoiceId])
+}
+
+// Append-only: a trigger in the migration rejects every UPDATE.
+model AuditEvent {
+  id          BigInt   @id @default(autoincrement())
+  workspaceId String   @db.Uuid
+  invoiceId   String?  @db.Uuid
+  actorKind   String
+  actorId     String
+  action      String
+  summary     String
+  data        Json
+  at          DateTime @default(now())
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@index([workspaceId, id(sort: Desc)])
+  @@index([invoiceId, id(sort: Desc)])
+}
+
+// The two tables below belong to the mock accounting system. The app reaches
+// them only through its adapter, as if they were on another server.
+model AccountingBill {
+  id             String   @id
+  workspaceId    String   @db.Uuid
+  idempotencyKey String   @unique
+  payloadHash    String
+  payload        Json
+  createdAt      DateTime @default(now())
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@index([workspaceId])
+}
+
+model AccountingRequest {
+  id             BigInt   @id @default(autoincrement())
+  workspaceId    String   @db.Uuid
+  idempotencyKey String
+  result         String
+  receivedAt     DateTime @default(now())
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@index([workspaceId, idempotencyKey])
+}
+
+// Fixed-window counters for rate and spending limits.
+model UsageCounter {
+  key         String
+  windowStart DateTime
+  count       Int
+
+  @@id([key, windowStart])
+  @@index([windowStart])
+}
