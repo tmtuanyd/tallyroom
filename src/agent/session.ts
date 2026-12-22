@@ -37,11 +37,10 @@ export async function gatherFacts(
   records: ApRecords,
 ): Promise<InvoiceFacts> {
   const { extraction, supplierId, orderNumber, pairs } = known;
-  const [supplier, bills, order, receipts] = await Promise.all([
-    supplierId ? records.supplier(supplierId) : null,
-    supplierId ? records.billsFrom(supplierId) : [],
-    orderNumber ? records.order(orderNumber) : null,
-    orderNumber ? records.receiptsFor(orderNumber) : [],
-  ]);
+  // One after another: inside a transaction these share a single connection.
+  const supplier = supplierId ? await records.supplier(supplierId) : null;
+  const bills = supplierId ? await records.billsFrom(supplierId) : [];
+  const order = orderNumber ? await records.order(orderNumber) : null;
+  const receipts = orderNumber ? await records.receiptsFor(orderNumber) : [];
   return { invoiceId, extraction, supplier, bills, order, receipts, pairs };
 }

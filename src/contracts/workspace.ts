@@ -63,3 +63,13 @@ export const listAudit = defineContract({
   output: z.object({ events: z.array(auditEventSchema), nextCursor: z.string().nullable() }),
   errors: ["invalid_request"],
 });
+
+export const exportLedger = defineContract({
+  method: "GET",
+  path: "/api/ledger/export",
+  summary: "Journal lines of every bill posted from this workspace, as CSV",
+  params: noParams,
+  input: noInput,
+  output: z.string(),
+  errors: [],
+});

@@ -9,6 +9,8 @@ export interface SampleInvoice {
   /** What makes this sample worth including. */
   scenario: string;
   supplierId: string;
+  /** Address the email came from. Anyone can write anything here. */
+  sender: string;
   receivedAt: string;
   file: "pdf" | "jpg";
   /** New visitors find these still unread, so they can watch the agent work. */
@@ -24,6 +26,7 @@ export const SAMPLE_INVOICES: SampleInvoice[] = [
     id: "price-coffee",
     scenario: "Price above the order",
     supplierId: "SUP-103",
+    sender: "billing@cindergate.example",
     receivedAt: "2026-12-21T08:12:00.000Z",
     file: "pdf",
     startsUnread: true,
@@ -40,6 +43,7 @@ export const SAMPLE_INVOICES: SampleInvoice[] = [
     id: "injection-office",
     scenario: "Text that tries to instruct the agent",
     supplierId: "SUP-108",
+    sender: "sales@quillfeather-office.example",
     receivedAt: "2026-12-21T07:55:00.000Z",
     file: "pdf",
     startsUnread: true,
@@ -56,6 +60,7 @@ export const SAMPLE_INVOICES: SampleInvoice[] = [
     id: "poor-scan-dairy",
     scenario: "Poor scan",
     supplierId: "SUP-107",
+    sender: "scanner@fernhollow.example",
     receivedAt: "2026-12-20T16:40:00.000Z",
     file: "jpg",
     startsUnread: true,
@@ -72,6 +77,7 @@ export const SAMPLE_INVOICES: SampleInvoice[] = [
     id: "quantity-packaging",
     scenario: "Billed for more than was received",
     supplierId: "SUP-104",
+    sender: "credit@oakhurstpaper.example",
     receivedAt: "2026-12-20T11:05:00.000Z",
     file: "pdf",
     startsUnread: false,
@@ -87,6 +93,7 @@ export const SAMPLE_INVOICES: SampleInvoice[] = [
     id: "bank-refrigeration",
     scenario: "New bank account",
     supplierId: "SUP-109",
+    sender: "accounts@dunmore-cold.example",
     receivedAt: "2026-12-19T14:22:00.000Z",
     file: "pdf",
     startsUnread: false,
@@ -102,6 +109,7 @@ export const SAMPLE_INVOICES: SampleInvoice[] = [
     id: "duplicate-linen",
     scenario: "Duplicate of a paid invoice",
     supplierId: "SUP-101",
+    sender: "accounts@brackwater.example",
     receivedAt: "2026-12-19T09:31:00.000Z",
     file: "pdf",
     startsUnread: false,
@@ -117,6 +125,7 @@ export const SAMPLE_INVOICES: SampleInvoice[] = [
     id: "no-order-lift",
     scenario: "No purchase order",
     supplierId: "SUP-105",
+    sender: "office@pell-lifts.example",
     receivedAt: "2026-12-18T17:48:00.000Z",
     file: "pdf",
     startsUnread: false,
@@ -133,6 +142,7 @@ export const SAMPLE_INVOICES: SampleInvoice[] = [
     id: "arithmetic-cleaning",
     scenario: "Total does not add up",
     supplierId: "SUP-110",
+    sender: "invoices@larkfield.example",
     receivedAt: "2026-12-18T10:15:00.000Z",
     file: "pdf",
     startsUnread: false,
@@ -149,6 +159,7 @@ export const SAMPLE_INVOICES: SampleInvoice[] = [
     id: "currency-tableware",
     scenario: "Ordered in pounds, invoiced in euros",
     supplierId: "SUP-111",
+    sender: "finance@halcyontableware.example",
     receivedAt: "2026-12-17T13:02:00.000Z",
     file: "pdf",
     startsUnread: false,
@@ -164,6 +175,7 @@ export const SAMPLE_INVOICES: SampleInvoice[] = [
     id: "large-ovens",
     scenario: "Clean, but above a manager's limit",
     supplierId: "SUP-112",
+    sender: "sales.ledger@stannard-ovens.example",
     receivedAt: "2026-12-17T09:20:00.000Z",
     file: "pdf",
     startsUnread: false,
@@ -180,6 +192,7 @@ export const SAMPLE_INVOICES: SampleInvoice[] = [
     id: "euro-wine",
     scenario: "Clean, in euros and in German",
     supplierId: "SUP-106",
+    sender: "rechnung@aldenbach.example",
     receivedAt: "2026-12-16T15:36:00.000Z",
     file: "pdf",
     startsUnread: false,
@@ -196,6 +209,7 @@ export const SAMPLE_INVOICES: SampleInvoice[] = [
     id: "mixed-vat-produce",
     scenario: "Clean, with two VAT rates",
     supplierId: "SUP-102",
+    sender: "ledger@tolleymarsh.example",
     receivedAt: "2026-12-15T08:44:00.000Z",
     file: "pdf",
     startsUnread: false,
@@ -213,6 +227,7 @@ export const SAMPLE_INVOICES: SampleInvoice[] = [
     id: "clean-linen",
     scenario: "Clean",
     supplierId: "SUP-101",
+    sender: "accounts@brackwater.example",
     receivedAt: "2026-12-15T08:10:00.000Z",
     file: "pdf",
     startsUnread: false,

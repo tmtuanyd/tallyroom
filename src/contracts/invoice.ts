@@ -61,7 +61,7 @@ export type RunEvent = z.infer<typeof runEventSchema>;
 export const CORRECTABLE_FIELDS = HEADER_FIELDS.filter((field) => field !== "supplierName" && field !== "orderNumber");
 export const LINE_FIGURES = ["quantity", "unitPrice", "amount", "taxRate"] as const;
 export const correctionTargetSchema = z.union([
-  z.object({ header: z.enum(HEADER_FIELDS as [string, ...string[]]) }),
+  z.object({ header: z.enum(CORRECTABLE_FIELDS) }),
   z.object({ line: z.number().int().min(1).max(40), figure: z.enum(LINE_FIGURES) }),
 ]);
 export type CorrectionTarget = z.infer<typeof correctionTargetSchema>;
