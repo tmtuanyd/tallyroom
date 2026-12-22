@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
-import type { InboxItem } from "@/contracts/workspace";
+import { INBOX_GROUPS, type InboxItem } from "@/contracts/workspace";
 import { formatMoney } from "@/domain/format";
 import { useShortcuts } from "@/features/shell/shortcuts";
 import { buttonClass, Key } from "@/features/ui/button";
@@ -12,16 +12,9 @@ import { boxStyle, PageImage } from "@/features/ui/page-image";
 import { Status } from "@/features/ui/status";
 import { Time } from "@/features/ui/time";
 
-const GROUPS: { title: string; statuses: InboxItem["status"][] }[] = [
-  { title: "Not read yet", statuses: ["NEW", "READING"] },
-  { title: "Needs a decision", statuses: ["IN_REVIEW", "POST_FAILED", "POSTING"] },
-  { title: "Waiting for the supplier", statuses: ["AWAITING_SUPPLIER"] },
-  { title: "Done", statuses: ["POSTED", "REJECTED"] },
-];
-
 export function Inbox({ items }: { items: InboxItem[] }) {
   const router = useRouter();
-  const groups = GROUPS.map(({ title, statuses }) => ({ title, items: items.filter(({ status }) => statuses.includes(status)) })).filter(
+  const groups = INBOX_GROUPS.map(({ title, statuses }) => ({ title, items: items.filter(({ status }) => statuses.includes(status)) })).filter(
     (group) => group.items.length > 0,
   );
   const ordered = groups.flatMap((group) => group.items);
@@ -107,7 +100,7 @@ function Row({ item }: { item: InboxItem }) {
       <span className="min-w-0">
         <span className="flex items-baseline gap-2">
           <span className="truncate font-semibold">{supplierName ?? sender}</span>
-          {invoiceNumber && <span className="figures shrink-0 text-sm text-faint">{invoiceNumber}</span>}
+          {invoiceNumber && <span className="figures shrink-0 text-sm text-faint max-sm:hidden">{invoiceNumber}</span>}
         </span>
         <span className="mt-0.5 line-clamp-2 text-sm text-soft lg:line-clamp-1">
           {summary ?? (

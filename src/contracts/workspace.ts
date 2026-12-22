@@ -1,11 +1,19 @@
 import { z } from "zod";
 import { boxSchema, currencySchema, DECISIONS, ROLES } from "@/domain/types";
 import { defineContract, noInput, noParams } from "./contract";
-import { auditEventSchema, invoiceStatusSchema, personIdSchema } from "./invoice";
+import { auditEventSchema, invoiceStatusSchema, personIdSchema, type InvoiceDetail } from "./invoice";
 
 export const ACCOUNTING_MODES = ["healthy", "timeout_after_save", "rate_limited", "unavailable"] as const;
 export const accountingModeSchema = z.enum(ACCOUNTING_MODES);
 export type AccountingMode = z.infer<typeof accountingModeSchema>;
+
+/** How the inbox is divided, in the order it is worked through. */
+export const INBOX_GROUPS: { title: string; statuses: InvoiceDetail["status"][] }[] = [
+  { title: "Not read yet", statuses: ["NEW", "READING"] },
+  { title: "Needs a decision", statuses: ["IN_REVIEW", "POST_FAILED", "POSTING"] },
+  { title: "Waiting for the supplier", statuses: ["AWAITING_SUPPLIER"] },
+  { title: "Done", statuses: ["POSTED", "REJECTED"] },
+];
 
 /** How one of the three documents stands: found and in agreement, found but different, or not found. */
 export const documentStateSchema = z.enum(["agrees", "differs", "missing"]);

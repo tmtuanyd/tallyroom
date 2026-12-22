@@ -15,7 +15,8 @@ export interface RouteContext<Params, Input> {
   request: Request;
 }
 
-type NextContext = { params: Promise<Record<string, string | string[] | undefined>> };
+/** Next resolves `params` to undefined for a path without any, whatever its types say. */
+type NextContext = { params: Promise<Record<string, string | string[] | undefined> | undefined> };
 
 /**
  * Turns a contract and a function into a route handler. Session, validation,
@@ -31,7 +32,7 @@ export function route<Params extends z.ZodObject, Input extends z.ZodType, Outpu
     const began = performance.now();
     let response: Response;
     try {
-      const params = parse(contract.params, await next.params);
+      const params = parse(contract.params, (await next.params) ?? {});
       const input = parse(contract.input, await readInput(request, contract.method));
       const workspace = await currentWorkspace();
       const result = await handle({ workspace, params, input, log: requestLog, request });

@@ -4,7 +4,7 @@ import type { ApRecords } from "@/agent/records";
 import { gatherFacts } from "@/agent/session";
 import { runMetricsSchema } from "@/agent/usage";
 import { correctionSchema, type InvoiceDetail, type Run } from "@/contracts/invoice";
-import type { InboxItem } from "@/contracts/workspace";
+import { INBOX_GROUPS, type InboxItem } from "@/contracts/workspace";
 import { clearanceFor, mayClear, mayPost } from "@/domain/approval";
 import { assess, type Assessment } from "@/domain/assess";
 import { toMinor } from "@/domain/decimal";
@@ -145,6 +145,27 @@ export async function getInvoiceDetail({ id: workspaceId, actor }: Workspace, in
     })),
     history: history.map(toAuditEvent),
   };
+}
+
+/** Where an invoice sits in the inbox, for moving to the next one without going back. */
+export async function findNeighbours({ id: workspaceId }: Workspace, invoiceId: string) {
+  const rows = await db().invoice.findMany({ where: { workspaceId }, select: { id: true, status: true }, orderBy: { receivedAt: "desc" } });
+  const ordered = INBOX_GROUPS.flatMap(({ statuses }) => rows.filter(({ status }) => statuses.includes(status)));
+  const index = ordered.findIndex(({ id }) => id === invoiceId);
+  const isOpen = ({ id, status }: { id: string; status: InvoiceDetail["status"] }) =>
+    id !== invoiceId && (status === "NEW" || status === "IN_REVIEW" || status === "POST_FAILED");
+  return {
+    position: index + 1,
+    total: ordered.length,
+    previous: ordered[index - 1]?.id ?? null,
+    next: ordered[index + 1]?.id ?? null,
+    nextOpen: (ordered.slice(index).find(isOpen) ?? ordered.find(isOpen))?.id ?? null,
+  };
+}
+
+export async function invoiceIdsBySample({ id: workspaceId }: Workspace): Promise<Map<string, string>> {
+  const rows = await db().invoice.findMany({ where: { workspaceId }, select: { id: true, sampleId: true } });
+  return new Map(rows.map(({ id, sampleId }) => [sampleId, id]));
 }
 
 export async function listInbox({ id: workspaceId }: Workspace): Promise<InboxItem[]> {
