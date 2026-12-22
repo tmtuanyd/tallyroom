@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { isDecimal } from "./decimal";
+import { DECIMAL } from "./decimal";
 
 /**
  * The shapes the whole app agrees on. They are Zod schemas because the same
@@ -13,7 +13,7 @@ export type Currency = z.infer<typeof currencySchema>;
 /** The company keeps its books in sterling. */
 export const BASE_CURRENCY = "GBP" satisfies Currency;
 
-export const decimalSchema = z.string().refine(isDecimal, "Use a plain decimal such as 1248.60");
+export const decimalSchema = z.string().regex(DECIMAL, "Use a plain decimal such as 1248.60");
 export const isoDateSchema = z.iso.date();
 
 /** Pixels on the page image: left, top, right, bottom. */

@@ -102,7 +102,7 @@ CREATE TABLE "Invoice" (
     "orderNumber" TEXT,
     "linePairs" JSONB,
     "proposal" JSONB,
-    "proposalFactsHash" TEXT,
+    "corrections" JSONB NOT NULL DEFAULT '[]',
     "statusChangedAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
     CONSTRAINT "Invoice_pkey" PRIMARY KEY ("id")

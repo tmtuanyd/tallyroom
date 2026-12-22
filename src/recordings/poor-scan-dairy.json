@@ -1,0 +1,395 @@
+{
+ "sampleId": "poor-scan-dairy",
+ "model": "claude-opus-5-6",
+ "via": "claude-agent-sdk",
+ "recordedAt": "2026-12-22T15:47:29.988Z",
+ "promptHash": "14775d3028567180",
+ "metrics": {
+  "durationMs": 16133,
+  "costUsd": 0.0992242,
+  "usage": {
+   "inputTokens": 10,
+   "outputTokens": 1940,
+   "cacheReadTokens": 48441,
+   "cacheWrite5mTokens": 0,
+   "cacheWrite1hTokens": 6337
+  }
+ },
+ "steps": [
+  {
+   "tool": "open_invoice",
+   "input": {},
+   "output": {
+    "page": 1,
+    "width": 1240,
+    "height": 1754
+   },
+   "outcome": "ok",
+   "waitedMs": 885
+  },
+  {
+   "tool": "record_invoice",
+   "input": {
+    "header": {
+     "supplierName": {
+      "value": "Harrow Vale Dairy",
+      "box": [
+       105,
+       88,
+       522,
+       148
+      ],
+      "confidence": "high"
+     },
+     "supplierVatNumber": {
+      "value": "GB 000 2107 00",
+      "box": [
+       166,
+       1242,
+       323,
+       1269
+      ],
+      "confidence": "high"
+     },
+     "invoiceNumber": {
+      "value": "HVD 55219",
+      "box": [
+       1050,
+       300,
+       1158,
+       326
+      ],
+      "confidence": "high"
+     },
+     "invoiceDate": {
+      "value": "2026-12-14",
+      "box": [
+       1049,
+       343,
+       1164,
+       370
+      ],
+      "confidence": "high"
+     },
+     "dueDate": {
+      "value": "2026-12-28",
+      "box": [
+       1047,
+       429,
+       1165,
+       456
+      ],
+      "confidence": "high"
+     },
+     "orderNumber": {
+      "value": "PO-7061",
+      "box": [
+       1048,
+       386,
+       1133,
+       411
+      ],
+      "confidence": "high"
+     },
+     "currency": {
+      "value": "GBP",
+      "box": [
+       1033,
+       947,
+       1137,
+       977
+      ],
+      "confidence": "high"
+     },
+     "bankAccount": {
+      "value": "00-00-07 70809010",
+      "box": [
+       141,
+       1207,
+       341,
+       1235
+      ],
+      "confidence": "high"
+     },
+     "netTotal": {
+      "value": "722.80",
+      "box": [
+       1055,
+       840,
+       1140,
+       866
+      ],
+      "confidence": "high"
+     },
+     "taxTotal": {
+      "value": "0.00",
+      "box": [
+       1078,
+       893,
+       1139,
+       919
+      ],
+      "confidence": "high"
+     },
+     "grossTotal": {
+      "value": "722.80",
+      "box": [
+       1033,
+       947,
+       1137,
+       977
+      ],
+      "confidence": "high"
+     }
+    },
+    "lines": [
+     {
+      "description": "Whole milk 10 L",
+      "quantity": "36",
+      "unitPrice": "8.85",
+      "amount": "318.60",
+      "taxRate": "0",
+      "box": [
+       95,
+       570,
+       1160,
+       646
+      ],
+      "confidence": "high"
+     },
+     {
+      "description": "Butter unsalted 40x250g",
+      "quantity": "4",
+      "unitPrice": "71.20",
+      "amount": "284.80",
+      "taxRate": "0",
+      "box": [
+       93,
+       640,
+       1158,
+       716
+      ],
+      "confidence": "high"
+     },
+     {
+      "description": "Double cream 2 L",
+      "quantity": "15",
+      "unitPrice": "7.96",
+      "amount": "119.40",
+      "taxRate": "0",
+      "box": [
+       91,
+       710,
+       1157,
+       787
+      ],
+      "confidence": "high"
+     }
+    ],
+    "embeddedInstructions": []
+   },
+   "output": {
+    "recorded": true,
+    "sumsAgree": true,
+    "problems": []
+   },
+   "outcome": "ok",
+   "waitedMs": 5879
+  },
+  {
+   "tool": "find_supplier",
+   "input": {
+    "query": "Harrow Vale Dairy"
+   },
+   "output": {
+    "suppliers": [
+     {
+      "id": "SUP-107",
+      "name": "Harrow Vale Dairy",
+      "vatNumber": "GB 000 2107 00",
+      "country": "GB",
+      "currency": "GBP",
+      "phone": "020 7946 0107",
+      "email": "accounts@harrowvale.example",
+      "bankAccount": "ending 9010"
+     }
+    ]
+   },
+   "outcome": "ok",
+   "waitedMs": 382
+  },
+  {
+   "tool": "find_purchase_orders",
+   "input": {
+    "orderNumber": "PO-7061",
+    "supplierId": null
+   },
+   "output": {
+    "orders": [
+     {
+      "number": "PO-7061",
+      "supplierId": "SUP-107",
+      "currency": "GBP",
+      "orderedOn": "2026-12-08",
+      "requester": "Kitchen",
+      "lines": [
+       {
+        "lineNo": 1,
+        "description": "Whole milk, 10 litre",
+        "unit": "each",
+        "quantity": "36",
+        "unitPrice": "8.85"
+       },
+       {
+        "lineNo": 2,
+        "description": "Butter, unsalted, 40 x 250 g",
+        "unit": "case",
+        "quantity": "4",
+        "unitPrice": "71.20"
+       },
+       {
+        "lineNo": 3,
+        "description": "Double cream, 2 litre",
+        "unit": "each",
+        "quantity": "15",
+        "unitPrice": "7.96"
+       }
+      ]
+     }
+    ]
+   },
+   "outcome": "ok",
+   "waitedMs": 575
+  },
+  {
+   "tool": "find_goods_receipts",
+   "input": {
+    "orderNumber": "PO-7061"
+   },
+   "output": {
+    "orderNumber": "PO-7061",
+    "receipts": [
+     {
+      "number": "GR-3474",
+      "orderNumber": "PO-7061",
+      "receivedOn": "2026-12-14",
+      "receivedBy": "J. Moreau",
+      "lines": [
+       {
+        "lineNo": 1,
+        "quantity": "36"
+       },
+       {
+        "lineNo": 2,
+        "quantity": "4"
+       },
+       {
+        "lineNo": 3,
+        "quantity": "15"
+       }
+      ]
+     }
+    ]
+   },
+   "outcome": "ok",
+   "waitedMs": 241
+  },
+  {
+   "tool": "check_supplier",
+   "input": {
+    "supplierId": "SUP-107"
+   },
+   "output": {
+    "supplier": "Harrow Vale Dairy",
+    "matches": true,
+    "differences": []
+   },
+   "outcome": "ok",
+   "waitedMs": 1302
+  },
+  {
+   "tool": "check_duplicates",
+   "input": {
+    "supplierId": "SUP-107",
+    "invoiceNumber": "HVD 55219",
+    "invoiceDate": "2026-12-14",
+    "currency": "GBP",
+    "grossTotal": "722.80"
+   },
+   "output": {
+    "duplicate": null,
+    "comparedWith": 1
+   },
+   "outcome": "ok",
+   "waitedMs": 1053
+  },
+  {
+   "tool": "match_lines",
+   "input": {
+    "orderNumber": "PO-7061",
+    "pairs": [
+     {
+      "invoiceLine": 1,
+      "orderLine": 1
+     },
+     {
+      "invoiceLine": 2,
+      "orderLine": 2
+     },
+     {
+      "invoiceLine": 3,
+      "orderLine": 3
+     }
+    ]
+   },
+   "output": {
+    "agrees": true,
+    "differences": [],
+    "lines": [
+     {
+      "line": 1,
+      "orderLine": 1,
+      "billedQuantity": "36",
+      "receivedQuantity": "36",
+      "billedPrice": "8.85",
+      "orderedPrice": "8.85"
+     },
+     {
+      "line": 2,
+      "orderLine": 2,
+      "billedQuantity": "4",
+      "receivedQuantity": "4",
+      "billedPrice": "71.20",
+      "orderedPrice": "71.20"
+     },
+     {
+      "line": 3,
+      "orderLine": 3,
+      "billedQuantity": "15",
+      "receivedQuantity": "15",
+      "billedPrice": "7.96",
+      "orderedPrice": "7.96"
+     }
+    ]
+   },
+   "outcome": "ok",
+   "waitedMs": 767
+  },
+  {
+   "tool": "submit_proposal",
+   "input": {
+    "decision": "approve",
+    "headline": "Harrow Vale Dairy invoice for £722.80 matches order and delivery",
+    "explanation": "All three lines on HVD 55219 agree with order PO-7061 on price and with goods receipt GR-3474 on quantity. The VAT number and bank account match the supplier record, and no duplicate was found. Approve for payment by the due date, 28 December 2026.",
+    "accounts": [],
+    "supplierMessage": null
+   },
+   "output": {
+    "submitted": true,
+    "failedChecks": []
+   },
+   "outcome": "ok",
+   "waitedMs": 2629
+  }
+ ]
+}

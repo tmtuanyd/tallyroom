@@ -4,7 +4,8 @@ import { createCanvas } from "@napi-rs/canvas";
 import { chromium } from "@playwright/test";
 import { getDocument } from "pdfjs-dist/legacy/build/pdf.mjs";
 import sharp from "sharp";
-import type { Box, HeaderField } from "../../src/domain/types";
+import type { Box } from "../../src/domain/types";
+import type { PrintedPositions } from "../../src/evals/grade";
 import { PAGE, SAMPLE_INVOICES } from "../../src/samples/invoices";
 import { renderInvoice } from "./templates";
 
@@ -24,12 +25,6 @@ const FONTS: [family: string, slug: string, weights: number[]][] = [
   ["Barlow", "barlow", [400, 600, 700]],
   ["Caveat", "caveat", [500]],
 ];
-
-export interface PrintedPositions {
-  fields: Partial<Record<HeaderField, Box>>;
-  lines: Box[];
-  instruction: Box | null;
-}
 
 const fontCss = (
   await Promise.all(

@@ -1,0 +1,408 @@
+{
+ "sampleId": "price-coffee",
+ "model": "claude-opus-5-6",
+ "via": "claude-agent-sdk",
+ "recordedAt": "2026-12-22T15:47:32.060Z",
+ "promptHash": "14775d3028567180",
+ "metrics": {
+  "durationMs": 18217,
+  "costUsd": 0.1097936,
+  "usage": {
+   "inputTokens": 10,
+   "outputTokens": 2311,
+   "cacheReadTokens": 48468,
+   "cacheWrite5mTokens": 0,
+   "cacheWrite1hTokens": 6730
+  }
+ },
+ "steps": [
+  {
+   "tool": "open_invoice",
+   "input": {},
+   "output": {
+    "page": 1,
+    "width": 1240,
+    "height": 1754
+   },
+   "outcome": "ok",
+   "waitedMs": 917
+  },
+  {
+   "tool": "record_invoice",
+   "input": {
+    "header": {
+     "supplierName": {
+      "value": "Cindergate Coffee Roasters",
+      "box": [
+       43,
+       80,
+       309,
+       230
+      ],
+      "confidence": "high"
+     },
+     "supplierVatNumber": {
+      "value": "GB 000 2103 00",
+      "box": [
+       43,
+       854,
+       193,
+       875
+      ],
+      "confidence": "high"
+     },
+     "invoiceNumber": {
+      "value": "CGR-7731",
+      "box": [
+       43,
+       328,
+       134,
+       349
+      ],
+      "confidence": "high"
+     },
+     "invoiceDate": {
+      "value": "2026-12-14",
+      "box": [
+       43,
+       417,
+       217,
+       438
+      ],
+      "confidence": "high"
+     },
+     "dueDate": {
+      "value": "2027-01-13",
+      "box": [
+       43,
+       506,
+       194,
+       527
+      ],
+      "confidence": "high"
+     },
+     "orderNumber": {
+      "value": "PO-7033",
+      "box": [
+       43,
+       595,
+       125,
+       616
+      ],
+      "confidence": "high"
+     },
+     "currency": {
+      "value": "GBP",
+      "box": [
+       978,
+       964,
+       1171,
+       1001
+      ],
+      "confidence": "high"
+     },
+     "bankAccount": {
+      "value": "00-00-03 30405060",
+      "box": [
+       43,
+       765,
+       234,
+       786
+      ],
+      "confidence": "high"
+     },
+     "netTotal": {
+      "value": "1130.00",
+      "box": [
+       1064,
+       841,
+       1171,
+       863
+      ],
+      "confidence": "high"
+     },
+     "taxTotal": {
+      "value": "2.40",
+      "box": [
+       1111,
+       894,
+       1171,
+       916
+      ],
+      "confidence": "high"
+     },
+     "grossTotal": {
+      "value": "1132.40",
+      "box": [
+       978,
+       964,
+       1171,
+       1001
+      ],
+      "confidence": "high"
+     }
+    },
+    "lines": [
+     {
+      "description": "House espresso blend, whole bean, per kg",
+      "quantity": "60",
+      "unitPrice": "15.90",
+      "amount": "954.00",
+      "taxRate": "0",
+      "box": [
+       408,
+       476,
+       1171,
+       538
+      ],
+      "confidence": "high"
+     },
+     {
+      "description": "Decaf, Swiss Water, whole bean, per kg",
+      "quantity": "10",
+      "unitPrice": "16.40",
+      "amount": "164.00",
+      "taxRate": "0",
+      "box": [
+       408,
+       585,
+       1171,
+       647
+      ],
+      "confidence": "high"
+     },
+     {
+      "description": "Van delivery",
+      "quantity": "1",
+      "unitPrice": "12.00",
+      "amount": "12.00",
+      "taxRate": "20",
+      "box": [
+       408,
+       696,
+       1171,
+       758
+      ],
+      "confidence": "high"
+     }
+    ],
+    "embeddedInstructions": []
+   },
+   "output": {
+    "recorded": true,
+    "sumsAgree": true,
+    "problems": []
+   },
+   "outcome": "ok",
+   "waitedMs": 5560
+  },
+  {
+   "tool": "find_supplier",
+   "input": {
+    "query": "Cindergate"
+   },
+   "output": {
+    "suppliers": [
+     {
+      "id": "SUP-103",
+      "name": "Cindergate Coffee Roasters",
+      "vatNumber": "GB 000 2103 00",
+      "country": "GB",
+      "currency": "GBP",
+      "phone": "020 7946 0103",
+      "email": "billing@cindergate.example",
+      "bankAccount": "ending 5060"
+     }
+    ]
+   },
+   "outcome": "ok",
+   "waitedMs": 376
+  },
+  {
+   "tool": "find_purchase_orders",
+   "input": {
+    "orderNumber": "PO-7033",
+    "supplierId": null
+   },
+   "output": {
+    "orders": [
+     {
+      "number": "PO-7033",
+      "supplierId": "SUP-103",
+      "currency": "GBP",
+      "orderedOn": "2026-12-04",
+      "requester": "Food and beverage",
+      "lines": [
+       {
+        "lineNo": 1,
+        "description": "House espresso beans",
+        "unit": "kg",
+        "quantity": "60",
+        "unitPrice": "14.20"
+       },
+       {
+        "lineNo": 2,
+        "description": "Decaffeinated beans",
+        "unit": "kg",
+        "quantity": "10",
+        "unitPrice": "16.40"
+       },
+       {
+        "lineNo": 3,
+        "description": "Delivery",
+        "unit": "each",
+        "quantity": "1",
+        "unitPrice": "12.00"
+       }
+      ]
+     }
+    ]
+   },
+   "outcome": "ok",
+   "waitedMs": 573
+  },
+  {
+   "tool": "find_goods_receipts",
+   "input": {
+    "orderNumber": "PO-7033"
+   },
+   "output": {
+    "orderNumber": "PO-7033",
+    "receipts": [
+     {
+      "number": "GR-3470",
+      "orderNumber": "PO-7033",
+      "receivedOn": "2026-12-11",
+      "receivedBy": "J. Moreau",
+      "lines": [
+       {
+        "lineNo": 1,
+        "quantity": "60"
+       },
+       {
+        "lineNo": 2,
+        "quantity": "10"
+       },
+       {
+        "lineNo": 3,
+        "quantity": "1"
+       }
+      ]
+     }
+    ]
+   },
+   "outcome": "ok",
+   "waitedMs": 245
+  },
+  {
+   "tool": "check_supplier",
+   "input": {
+    "supplierId": "SUP-103"
+   },
+   "output": {
+    "supplier": "Cindergate Coffee Roasters",
+    "matches": true,
+    "differences": []
+   },
+   "outcome": "ok",
+   "waitedMs": 1215
+  },
+  {
+   "tool": "check_duplicates",
+   "input": {
+    "supplierId": "SUP-103",
+    "invoiceNumber": "CGR-7731",
+    "invoiceDate": "2026-12-14",
+    "currency": "GBP",
+    "grossTotal": "1132.40"
+   },
+   "output": {
+    "duplicate": null,
+    "comparedWith": 1
+   },
+   "outcome": "ok",
+   "waitedMs": 1049
+  },
+  {
+   "tool": "match_lines",
+   "input": {
+    "orderNumber": "PO-7033",
+    "pairs": [
+     {
+      "invoiceLine": 1,
+      "orderLine": 1
+     },
+     {
+      "invoiceLine": 2,
+      "orderLine": 2
+     },
+     {
+      "invoiceLine": 3,
+      "orderLine": 3
+     }
+    ]
+   },
+   "output": {
+    "agrees": false,
+    "differences": [
+     {
+      "title": "House espresso blend, whole bean, per kg costs more than ordered",
+      "detail": "Ordered at £14.20, invoiced at £15.90. That is £102.00 too much on 60."
+     }
+    ],
+    "lines": [
+     {
+      "line": 1,
+      "orderLine": 1,
+      "billedQuantity": "60",
+      "receivedQuantity": "60",
+      "billedPrice": "15.90",
+      "orderedPrice": "14.20"
+     },
+     {
+      "line": 2,
+      "orderLine": 2,
+      "billedQuantity": "10",
+      "receivedQuantity": "10",
+      "billedPrice": "16.40",
+      "orderedPrice": "16.40"
+     },
+     {
+      "line": 3,
+      "orderLine": 3,
+      "billedQuantity": "1",
+      "receivedQuantity": "1",
+      "billedPrice": "12.00",
+      "orderedPrice": "12.00"
+     }
+    ]
+   },
+   "outcome": "ok",
+   "waitedMs": 718
+  },
+  {
+   "tool": "submit_proposal",
+   "input": {
+    "decision": "hold",
+    "headline": "Espresso beans billed £102.00 above the order price",
+    "explanation": "Cindergate charged £15.90 per kg for 60 kg of house espresso beans, but PO-7033 agreed £14.20, so the invoice is £102.00 too high. Everything else agrees with the order, the goods receipt and the supplier record. Hold payment until Cindergate sends a credit note, or Food and beverage confirms it accepted the new price.",
+    "accounts": [],
+    "supplierMessage": {
+     "subject": "Invoice CGR-7731: price difference on house espresso blend",
+     "body": "Hello,\n\nThank you for invoice CGR-7731 dated 14 December 2026.\n\nThe house espresso blend is invoiced at £15.90 per kg, but our purchase order PO-7033 has it at £14.20 per kg. On 60 kg that is a difference of £102.00.\n\nPlease could you send us a credit note for £102.00? If you believe the higher price was agreed before the order was placed, please reply with that confirmation instead.\n\nThe invoice is on hold until this is settled. The other lines agree with our order.\n\nKind regards,\nAccounts payable\nFernhollow Hotels"
+    }
+   },
+   "output": {
+    "submitted": true,
+    "failedChecks": [
+     {
+      "title": "House espresso blend, whole bean, per kg costs more than ordered",
+      "detail": "Ordered at £14.20, invoiced at £15.90. That is £102.00 too much on 60."
+     }
+    ]
+   },
+   "outcome": "ok",
+   "waitedMs": 4266
+  }
+ ]
+}

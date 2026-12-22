@@ -3,16 +3,12 @@
  * quantities and unit prices stay decimal strings until they are multiplied.
  */
 
-const DECIMAL = /^-?\d{1,9}(\.\d{1,4})?$/;
+export const DECIMAL = /^-?\d{1,9}(\.\d{1,4})?$/;
 const SCALE = 4;
-
-export function isDecimal(text: string): boolean {
-  return DECIMAL.test(text);
-}
 
 /** "14.2" -> 142000n, four implied decimal places. */
 function toScaled(text: string): bigint {
-  if (!isDecimal(text)) throw new RangeError(`Not a decimal: ${text}`);
+  if (!DECIMAL.test(text)) throw new RangeError(`Not a decimal: ${text}`);
   const [whole = "0", fraction = ""] = text.replace("-", "").split(".");
   const value = BigInt(whole + fraction.padEnd(SCALE, "0"));
   return text.startsWith("-") ? -value : value;
