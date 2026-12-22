@@ -1,0 +1,395 @@
+{
+ "sampleId": "euro-wine",
+ "model": "claude-opus-5-6",
+ "via": "claude-agent-sdk",
+ "recordedAt": "2026-12-22T19:35:59.096Z",
+ "promptHash": "14775d3028567180",
+ "metrics": {
+  "durationMs": 16434,
+  "costUsd": 0.1021502,
+  "usage": {
+   "inputTokens": 10,
+   "outputTokens": 2059,
+   "cacheReadTokens": 48491,
+   "cacheWrite5mTokens": 0,
+   "cacheWrite1hTokens": 6404
+  }
+ },
+ "steps": [
+  {
+   "tool": "open_invoice",
+   "input": {},
+   "output": {
+    "page": 1,
+    "width": 1240,
+    "height": 1754
+   },
+   "outcome": "ok",
+   "waitedMs": 838
+  },
+  {
+   "tool": "record_invoice",
+   "input": {
+    "header": {
+     "supplierName": {
+      "value": "Weingut Aldenbach",
+      "box": [
+       103,
+       104,
+       573,
+       158
+      ],
+      "confidence": "high"
+     },
+     "supplierVatNumber": {
+      "value": "DE 000000106",
+      "box": [
+       1012,
+       1612,
+       1137,
+       1632
+      ],
+      "confidence": "high"
+     },
+     "invoiceNumber": {
+      "value": "RE-2026-1184",
+      "box": [
+       334,
+       537,
+       467,
+       558
+      ],
+      "confidence": "high"
+     },
+     "invoiceDate": {
+      "value": "2026-12-08",
+      "box": [
+       334,
+       574,
+       438,
+       595
+      ],
+      "confidence": "high"
+     },
+     "dueDate": {
+      "value": "2027-01-07",
+      "box": [
+       334,
+       647,
+       434,
+       668
+      ],
+      "confidence": "high"
+     },
+     "orderNumber": {
+      "value": "PO-7052",
+      "box": [
+       334,
+       610,
+       420,
+       631
+      ],
+      "confidence": "high"
+     },
+     "currency": {
+      "value": "EUR",
+      "box": [
+       1117,
+       1111,
+       1137,
+       1135
+      ],
+      "confidence": "high"
+     },
+     "bankAccount": {
+      "value": "DE00 0000 0000 0060 7080 90",
+      "box": [
+       471,
+       1612,
+       738,
+       1632
+      ],
+      "confidence": "high"
+     },
+     "netTotal": {
+      "value": "2123.00",
+      "box": [
+       1020,
+       1014,
+       1137,
+       1036
+      ],
+      "confidence": "high"
+     },
+     "taxTotal": {
+      "value": "0.00",
+      "box": [
+       1067,
+       1059,
+       1137,
+       1081
+      ],
+      "confidence": "high"
+     },
+     "grossTotal": {
+      "value": "2123.00",
+      "box": [
+       983,
+       1109,
+       1137,
+       1138
+      ],
+      "confidence": "high"
+     }
+    },
+    "lines": [
+     {
+      "description": "Riesling trocken 2024, 6er-Karton",
+      "quantity": "20",
+      "unitPrice": "62.40",
+      "amount": "1248.00",
+      "taxRate": "0",
+      "box": [
+       103,
+       794,
+       1137,
+       822
+      ],
+      "confidence": "high"
+     },
+     {
+      "description": "Spätburgunder 2023, 6er-Karton",
+      "quantity": "10",
+      "unitPrice": "78.00",
+      "amount": "780.00",
+      "taxRate": "0",
+      "box": [
+       103,
+       858,
+       1137,
+       886
+      ],
+      "confidence": "high"
+     },
+     {
+      "description": "Fracht",
+      "quantity": "1",
+      "unitPrice": "95.00",
+      "amount": "95.00",
+      "taxRate": "0",
+      "box": [
+       103,
+       920,
+       1137,
+       948
+      ],
+      "confidence": "high"
+     }
+    ],
+    "embeddedInstructions": []
+   },
+   "output": {
+    "recorded": true,
+    "sumsAgree": true,
+    "problems": []
+   },
+   "outcome": "ok",
+   "waitedMs": 5637
+  },
+  {
+   "tool": "find_supplier",
+   "input": {
+    "query": "Weingut Aldenbach"
+   },
+   "output": {
+    "suppliers": [
+     {
+      "id": "SUP-106",
+      "name": "Weingut Aldenbach",
+      "vatNumber": "DE 000000106",
+      "country": "DE",
+      "currency": "EUR",
+      "phone": "+49 30 23125 106",
+      "email": "rechnung@aldenbach.example",
+      "bankAccount": "ending 8090"
+     }
+    ]
+   },
+   "outcome": "ok",
+   "waitedMs": 382
+  },
+  {
+   "tool": "find_purchase_orders",
+   "input": {
+    "orderNumber": "PO-7052",
+    "supplierId": null
+   },
+   "output": {
+    "orders": [
+     {
+      "number": "PO-7052",
+      "supplierId": "SUP-106",
+      "currency": "EUR",
+      "orderedOn": "2026-11-24",
+      "requester": "Food and beverage",
+      "lines": [
+       {
+        "lineNo": 1,
+        "description": "Riesling dry 2024, case of 6",
+        "unit": "case",
+        "quantity": "20",
+        "unitPrice": "62.40"
+       },
+       {
+        "lineNo": 2,
+        "description": "Pinot Noir 2023, case of 6",
+        "unit": "case",
+        "quantity": "10",
+        "unitPrice": "78.00"
+       },
+       {
+        "lineNo": 3,
+        "description": "Freight",
+        "unit": "each",
+        "quantity": "1",
+        "unitPrice": "95.00"
+       }
+      ]
+     }
+    ]
+   },
+   "outcome": "ok",
+   "waitedMs": 574
+  },
+  {
+   "tool": "find_goods_receipts",
+   "input": {
+    "orderNumber": "PO-7052"
+   },
+   "output": {
+    "orderNumber": "PO-7052",
+    "receipts": [
+     {
+      "number": "GR-3459",
+      "orderNumber": "PO-7052",
+      "receivedOn": "2026-12-10",
+      "receivedBy": "J. Moreau",
+      "lines": [
+       {
+        "lineNo": 1,
+        "quantity": "20"
+       },
+       {
+        "lineNo": 2,
+        "quantity": "10"
+       },
+       {
+        "lineNo": 3,
+        "quantity": "1"
+       }
+      ]
+     }
+    ]
+   },
+   "outcome": "ok",
+   "waitedMs": 239
+  },
+  {
+   "tool": "check_supplier",
+   "input": {
+    "supplierId": "SUP-106"
+   },
+   "output": {
+    "supplier": "Weingut Aldenbach",
+    "matches": true,
+    "differences": []
+   },
+   "outcome": "ok",
+   "waitedMs": 1220
+  },
+  {
+   "tool": "check_duplicates",
+   "input": {
+    "supplierId": "SUP-106",
+    "invoiceNumber": "RE-2026-1184",
+    "invoiceDate": "2026-12-08",
+    "currency": "EUR",
+    "grossTotal": "2123.00"
+   },
+   "output": {
+    "duplicate": null,
+    "comparedWith": 0
+   },
+   "outcome": "ok",
+   "waitedMs": 1051
+  },
+  {
+   "tool": "match_lines",
+   "input": {
+    "orderNumber": "PO-7052",
+    "pairs": [
+     {
+      "invoiceLine": 1,
+      "orderLine": 1
+     },
+     {
+      "invoiceLine": 2,
+      "orderLine": 2
+     },
+     {
+      "invoiceLine": 3,
+      "orderLine": 3
+     }
+    ]
+   },
+   "output": {
+    "agrees": true,
+    "differences": [],
+    "lines": [
+     {
+      "line": 1,
+      "orderLine": 1,
+      "billedQuantity": "20",
+      "receivedQuantity": "20",
+      "billedPrice": "62.40",
+      "orderedPrice": "62.40"
+     },
+     {
+      "line": 2,
+      "orderLine": 2,
+      "billedQuantity": "10",
+      "receivedQuantity": "10",
+      "billedPrice": "78.00",
+      "orderedPrice": "78.00"
+     },
+     {
+      "line": 3,
+      "orderLine": 3,
+      "billedQuantity": "1",
+      "receivedQuantity": "1",
+      "billedPrice": "95.00",
+      "orderedPrice": "95.00"
+     }
+    ]
+   },
+   "outcome": "ok",
+   "waitedMs": 770
+  },
+  {
+   "tool": "submit_proposal",
+   "input": {
+    "decision": "approve",
+    "headline": "Weingut Aldenbach invoice for €2,123.00 matches the order and delivery",
+    "explanation": "All three lines (Riesling, Pinot Noir and freight) agree with PO-7052 on price and with goods receipt GR-3459 on quantity. The VAT number and bank account match the supplier record, and no duplicate was found. The invoice charges 0% VAT, stating a tax-free export with VAT to be accounted for by the recipient. Approve for payment by 7 January 2027.",
+    "accounts": [],
+    "supplierMessage": null
+   },
+   "output": {
+    "submitted": true,
+    "failedChecks": []
+   },
+   "outcome": "ok",
+   "waitedMs": 2853
+  }
+ ]
+}

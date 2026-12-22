@@ -2,17 +2,17 @@
  "sampleId": "price-coffee",
  "model": "claude-opus-5-6",
  "via": "claude-agent-sdk",
- "recordedAt": "2026-12-22T15:47:32.060Z",
+ "recordedAt": "2026-12-22T19:35:08.785Z",
  "promptHash": "14775d3028567180",
  "metrics": {
-  "durationMs": 18217,
-  "costUsd": 0.1097936,
+  "durationMs": 17878,
+  "costUsd": 0.16005139999999998,
   "usage": {
    "inputTokens": 10,
-   "outputTokens": 2311,
-   "cacheReadTokens": 48468,
+   "outputTokens": 2260,
+   "cacheReadTokens": 41897,
    "cacheWrite5mTokens": 0,
-   "cacheWrite1hTokens": 6730
+   "cacheWrite1hTokens": 13304
   }
  },
  "steps": [
@@ -25,7 +25,7 @@
     "height": 1754
    },
    "outcome": "ok",
-   "waitedMs": 917
+   "waitedMs": 1167
   },
   {
    "tool": "record_invoice",
@@ -77,7 +77,7 @@
        43,
        506,
        194,
-       527
+       528
       ],
       "confidence": "high"
      },
@@ -94,8 +94,8 @@
      "currency": {
       "value": "GBP",
       "box": [
-       978,
-       964,
+       979,
+       965,
        1171,
        1001
       ],
@@ -134,8 +134,8 @@
      "grossTotal": {
       "value": "1132.40",
       "box": [
-       978,
-       964,
+       979,
+       965,
        1171,
        1001
       ],
@@ -194,7 +194,7 @@
     "problems": []
    },
    "outcome": "ok",
-   "waitedMs": 5560
+   "waitedMs": 5425
   },
   {
    "tool": "find_supplier",
@@ -216,7 +216,7 @@
     ]
    },
    "outcome": "ok",
-   "waitedMs": 376
+   "waitedMs": 380
   },
   {
    "tool": "find_purchase_orders",
@@ -259,7 +259,7 @@
     ]
    },
    "outcome": "ok",
-   "waitedMs": 573
+   "waitedMs": 526
   },
   {
    "tool": "find_goods_receipts",
@@ -292,7 +292,7 @@
     ]
    },
    "outcome": "ok",
-   "waitedMs": 245
+   "waitedMs": 237
   },
   {
    "tool": "check_supplier",
@@ -305,7 +305,7 @@
     "differences": []
    },
    "outcome": "ok",
-   "waitedMs": 1215
+   "waitedMs": 1139
   },
   {
    "tool": "check_duplicates",
@@ -321,7 +321,7 @@
     "comparedWith": 1
    },
    "outcome": "ok",
-   "waitedMs": 1049
+   "waitedMs": 1044
   },
   {
    "tool": "match_lines",
@@ -378,18 +378,18 @@
     ]
    },
    "outcome": "ok",
-   "waitedMs": 718
+   "waitedMs": 764
   },
   {
    "tool": "submit_proposal",
    "input": {
     "decision": "hold",
-    "headline": "Espresso beans billed £102.00 above the order price",
-    "explanation": "Cindergate charged £15.90 per kg for 60 kg of house espresso beans, but PO-7033 agreed £14.20, so the invoice is £102.00 too high. Everything else agrees with the order, the goods receipt and the supplier record. Hold payment until Cindergate sends a credit note, or Food and beverage confirms it accepted the new price.",
+    "headline": "Espresso beans billed £102.00 above the ordered price",
+    "explanation": "Cindergate charged £15.90 per kg for 60 kg of house espresso beans, but PO-7033 says £14.20, so the invoice is £102.00 too high. Everything else agrees with the order, the goods receipt and the supplier record. Hold payment and ask Cindergate for a credit note, unless Food and beverage confirms it agreed the new price.",
     "accounts": [],
     "supplierMessage": {
      "subject": "Invoice CGR-7731: price difference on house espresso blend",
-     "body": "Hello,\n\nThank you for invoice CGR-7731 dated 14 December 2026.\n\nThe house espresso blend is invoiced at £15.90 per kg, but our purchase order PO-7033 has it at £14.20 per kg. On 60 kg that is a difference of £102.00.\n\nPlease could you send us a credit note for £102.00? If you believe the higher price was agreed before the order was placed, please reply with that confirmation instead.\n\nThe invoice is on hold until this is settled. The other lines agree with our order.\n\nKind regards,\nAccounts payable\nFernhollow Hotels"
+     "body": "Hello,\n\nThank you for invoice CGR-7731 dated 14 December 2026.\n\nThe house espresso blend is billed at £15.90 per kg, but our purchase order PO-7033 has it at £14.20 per kg. On 60 kg, that is a difference of £102.00.\n\nPlease could you send us a credit note for £102.00? If you believe the higher price was agreed before the order, please reply with the confirmation instead.\n\nThe invoice is on hold until this is settled.\n\nKind regards,\nAccounts payable\nFernhollow Hotels"
     }
    },
    "output": {
@@ -402,7 +402,7 @@
     ]
    },
    "outcome": "ok",
-   "waitedMs": 4266
+   "waitedMs": 4390
   }
  ]
 }

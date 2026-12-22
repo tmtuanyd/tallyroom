@@ -1,0 +1,302 @@
+{
+ "sampleId": "no-order-lift",
+ "model": "claude-opus-5-6",
+ "via": "claude-agent-sdk",
+ "recordedAt": "2026-12-22T19:35:40.048Z",
+ "promptHash": "14775d3028567180",
+ "metrics": {
+  "durationMs": 15522,
+  "costUsd": 0.09510919999999999,
+  "usage": {
+   "inputTokens": 10,
+   "outputTokens": 1964,
+   "cacheReadTokens": 47186,
+   "cacheWrite5mTokens": 0,
+   "cacheWrite1hTokens": 5794
+  }
+ },
+ "steps": [
+  {
+   "tool": "open_invoice",
+   "input": {},
+   "output": {
+    "page": 1,
+    "width": 1240,
+    "height": 1754
+   },
+   "outcome": "ok",
+   "waitedMs": 881
+  },
+  {
+   "tool": "record_invoice",
+   "input": {
+    "header": {
+     "supplierName": {
+      "value": "Pell Lift Services",
+      "box": [
+       844,
+       130,
+       1109,
+       161
+      ],
+      "confidence": "high"
+     },
+     "supplierVatNumber": {
+      "value": "GB 000 2105 00",
+      "box": [
+       936,
+       243,
+       1109,
+       266
+      ],
+      "confidence": "high"
+     },
+     "invoiceNumber": {
+      "value": "PLS-1186",
+      "box": [
+       253,
+       549,
+       394,
+       581
+      ],
+      "confidence": "high"
+     },
+     "invoiceDate": {
+      "value": "2026-12-17",
+      "box": [
+       193,
+       622,
+       392,
+       645
+      ],
+      "confidence": "high"
+     },
+     "dueDate": {
+      "value": "2027-01-16",
+      "box": [
+       284,
+       656,
+       455,
+       680
+      ],
+      "confidence": "high"
+     },
+     "orderNumber": {
+      "value": null,
+      "box": null,
+      "confidence": "high"
+     },
+     "currency": {
+      "value": "GBP",
+      "box": [
+       1009,
+       1140,
+       1109,
+       1164
+      ],
+      "confidence": "high"
+     },
+     "bankAccount": {
+      "value": "00-00-05 50607080",
+      "box": [
+       654,
+       1254,
+       878,
+       1278
+      ],
+      "confidence": "high"
+     },
+     "netTotal": {
+      "value": "566.00",
+      "box": [
+       1009,
+       1043,
+       1109,
+       1067
+      ],
+      "confidence": "high"
+     },
+     "taxTotal": {
+      "value": "113.20",
+      "box": [
+       1009,
+       1090,
+       1109,
+       1114
+      ],
+      "confidence": "high"
+     },
+     "grossTotal": {
+      "value": "679.20",
+      "box": [
+       1009,
+       1140,
+       1109,
+       1164
+      ],
+      "confidence": "high"
+     }
+    },
+    "lines": [
+     {
+      "description": "Emergency call-out, passenger lift 2, 16 Dec",
+      "quantity": "1",
+      "unitPrice": "185.00",
+      "amount": "185.00",
+      "taxRate": "20",
+      "box": [
+       131,
+       837,
+       1109,
+       865
+      ],
+      "confidence": "high"
+     },
+     {
+      "description": "Door operator belt, supplied and fitted",
+      "quantity": "2",
+      "unitPrice": "64.50",
+      "amount": "129.00",
+      "taxRate": "20",
+      "box": [
+       131,
+       896,
+       1109,
+       924
+      ],
+      "confidence": "high"
+     },
+     {
+      "description": "Engineer labour, hours",
+      "quantity": "3.5",
+      "unitPrice": "72.00",
+      "amount": "252.00",
+      "taxRate": "20",
+      "box": [
+       131,
+       956,
+       1109,
+       984
+      ],
+      "confidence": "high"
+     }
+    ],
+    "embeddedInstructions": []
+   },
+   "output": {
+    "recorded": true,
+    "sumsAgree": true,
+    "problems": []
+   },
+   "outcome": "ok",
+   "waitedMs": 5451
+  },
+  {
+   "tool": "find_supplier",
+   "input": {
+    "query": "Pell Lift Services"
+   },
+   "output": {
+    "suppliers": [
+     {
+      "id": "SUP-105",
+      "name": "Pell Lift Services",
+      "vatNumber": "GB 000 2105 00",
+      "country": "GB",
+      "currency": "GBP",
+      "phone": "020 7946 0105",
+      "email": "office@pell-lifts.example",
+      "bankAccount": "ending 7080"
+     },
+     {
+      "id": "SUP-110",
+      "name": "Larkfield Cleaning Services",
+      "vatNumber": "GB 000 2110 00",
+      "country": "GB",
+      "currency": "GBP",
+      "phone": "020 7946 0110",
+      "email": "invoices@larkfield.example",
+      "bankAccount": "ending 3141"
+     }
+    ]
+   },
+   "outcome": "ok",
+   "waitedMs": 239
+  },
+  {
+   "tool": "check_supplier",
+   "input": {
+    "supplierId": "SUP-105"
+   },
+   "output": {
+    "supplier": "Pell Lift Services",
+    "matches": true,
+    "differences": []
+   },
+   "outcome": "ok",
+   "waitedMs": 1171
+  },
+  {
+   "tool": "check_duplicates",
+   "input": {
+    "supplierId": "SUP-105",
+    "invoiceNumber": "PLS-1186",
+    "invoiceDate": "2026-12-17",
+    "currency": "GBP",
+    "grossTotal": "679.20"
+   },
+   "output": {
+    "duplicate": null,
+    "comparedWith": 0
+   },
+   "outcome": "ok",
+   "waitedMs": 1056
+  },
+  {
+   "tool": "find_purchase_orders",
+   "input": {
+    "orderNumber": null,
+    "supplierId": "SUP-105"
+   },
+   "output": {
+    "orders": []
+   },
+   "outcome": "ok",
+   "waitedMs": 381
+  },
+  {
+   "tool": "submit_proposal",
+   "input": {
+    "decision": "hold",
+    "headline": "No purchase order for £679.20 emergency lift repair",
+    "explanation": "Pell Lift Services billed £679.20 for a call-out to passenger lift 2 on 16 December, but we have no purchase order for this supplier. The invoice says the night manager requested the work by phone. Ask the night manager to confirm the call-out, the two door belts and the 3.5 hours of labour, then have the budget holder approve the cost. The supplier details and sums agree, and no duplicate was found.",
+    "accounts": [
+     {
+      "invoiceLine": 1,
+      "accountCode": "6210"
+     },
+     {
+      "invoiceLine": 2,
+      "accountCode": "6210"
+     },
+     {
+      "invoiceLine": 3,
+      "accountCode": "6210"
+     }
+    ],
+    "supplierMessage": null
+   },
+   "output": {
+    "submitted": true,
+    "failedChecks": [
+     {
+      "title": "No purchase order",
+      "detail": "Nothing shows that this was ordered or received. Someone who knows about it has to confirm."
+     }
+    ]
+   },
+   "outcome": "ok",
+   "waitedMs": 3554
+  }
+ ]
+}

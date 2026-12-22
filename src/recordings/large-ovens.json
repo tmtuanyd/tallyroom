@@ -1,0 +1,407 @@
+{
+ "sampleId": "large-ovens",
+ "model": "claude-opus-5-6",
+ "via": "claude-agent-sdk",
+ "recordedAt": "2026-12-22T19:35:56.886Z",
+ "promptHash": "14775d3028567180",
+ "metrics": {
+  "durationMs": 16836,
+  "costUsd": 0.10202660000000001,
+  "usage": {
+   "inputTokens": 10,
+   "outputTokens": 2038,
+   "cacheReadTokens": 48613,
+   "cacheWrite5mTokens": 0,
+   "cacheWrite1hTokens": 6438
+  }
+ },
+ "steps": [
+  {
+   "tool": "open_invoice",
+   "input": {},
+   "output": {
+    "page": 1,
+    "width": 1240,
+    "height": 1754
+   },
+   "outcome": "ok",
+   "waitedMs": 934
+  },
+  {
+   "tool": "record_invoice",
+   "input": {
+    "header": {
+     "supplierName": {
+      "value": "Stannard Commercial Ovens",
+      "box": [
+       78,
+       74,
+       392,
+       158
+      ],
+      "confidence": "high"
+     },
+     "supplierVatNumber": {
+      "value": "GB 000 2112 00",
+      "box": [
+       1022,
+       136,
+       1162,
+       161
+      ],
+      "confidence": "high"
+     },
+     "invoiceNumber": {
+      "value": "SCO-1029",
+      "box": [
+       911,
+       289,
+       1003,
+       314
+      ],
+      "confidence": "high"
+     },
+     "invoiceDate": {
+      "value": "2026-12-15",
+      "box": [
+       911,
+       333,
+       1076,
+       358
+      ],
+      "confidence": "high"
+     },
+     "dueDate": {
+      "value": "2027-01-14",
+      "box": [
+       911,
+       420,
+       1056,
+       445
+      ],
+      "confidence": "high"
+     },
+     "orderNumber": {
+      "value": "PO-7090",
+      "box": [
+       911,
+       376,
+       990,
+       401
+      ],
+      "confidence": "high"
+     },
+     "currency": {
+      "value": "GBP",
+      "box": [
+       1013,
+       977,
+       1030,
+       1009
+      ],
+      "confidence": "high"
+     },
+     "bankAccount": {
+      "value": "00-00-12 12223242",
+      "box": [
+       336,
+       1140,
+       506,
+       1165
+      ],
+      "confidence": "high"
+     },
+     "netTotal": {
+      "value": "16915.00",
+      "box": [
+       1045,
+       862,
+       1143,
+       887
+      ],
+      "confidence": "high"
+     },
+     "taxTotal": {
+      "value": "3383.00",
+      "box": [
+       1056,
+       918,
+       1143,
+       943
+      ],
+      "confidence": "high"
+     },
+     "grossTotal": {
+      "value": "20298.00",
+      "box": [
+       1013,
+       977,
+       1143,
+       1009
+      ],
+      "confidence": "high"
+     }
+    },
+    "lines": [
+     {
+      "description": "Combi oven, 10 x 1/1 GN, electric",
+      "quantity": "2",
+      "unitPrice": "7850.00",
+      "amount": "15700.00",
+      "taxRate": "20",
+      "box": [
+       79,
+       572,
+       1160,
+       649
+      ],
+      "confidence": "high"
+     },
+     {
+      "description": "Stand, stainless steel",
+      "quantity": "2",
+      "unitPrice": "420.00",
+      "amount": "840.00",
+      "taxRate": "20",
+      "box": [
+       79,
+       651,
+       1160,
+       729
+      ],
+      "confidence": "high"
+     },
+     {
+      "description": "Commissioning and half-day training",
+      "quantity": "1",
+      "unitPrice": "375.00",
+      "amount": "375.00",
+      "taxRate": "20",
+      "box": [
+       79,
+       731,
+       1160,
+       807
+      ],
+      "confidence": "high"
+     }
+    ],
+    "embeddedInstructions": []
+   },
+   "output": {
+    "recorded": true,
+    "sumsAgree": true,
+    "problems": []
+   },
+   "outcome": "ok",
+   "waitedMs": 6196
+  },
+  {
+   "tool": "find_supplier",
+   "input": {
+    "query": "Stannard"
+   },
+   "output": {
+    "suppliers": [
+     {
+      "id": "SUP-112",
+      "name": "Stannard Commercial Ovens",
+      "vatNumber": "GB 000 2112 00",
+      "country": "GB",
+      "currency": "GBP",
+      "phone": "020 7946 0112",
+      "email": "sales.ledger@stannard-ovens.example",
+      "bankAccount": "ending 3242"
+     }
+    ]
+   },
+   "outcome": "ok",
+   "waitedMs": 387
+  },
+  {
+   "tool": "find_purchase_orders",
+   "input": {
+    "orderNumber": "PO-7090",
+    "supplierId": null
+   },
+   "output": {
+    "orders": [
+     {
+      "number": "PO-7090",
+      "supplierId": "SUP-112",
+      "currency": "GBP",
+      "orderedOn": "2026-11-12",
+      "requester": "Kitchen",
+      "lines": [
+       {
+        "lineNo": 1,
+        "description": "Combi oven, 10 tray",
+        "unit": "each",
+        "quantity": "2",
+        "unitPrice": "7850.00"
+       },
+       {
+        "lineNo": 2,
+        "description": "Oven stand, stainless",
+        "unit": "each",
+        "quantity": "2",
+        "unitPrice": "420.00"
+       },
+       {
+        "lineNo": 3,
+        "description": "Commissioning and staff training",
+        "unit": "each",
+        "quantity": "1",
+        "unitPrice": "375.00"
+       }
+      ]
+     }
+    ]
+   },
+   "outcome": "ok",
+   "waitedMs": 523
+  },
+  {
+   "tool": "find_goods_receipts",
+   "input": {
+    "orderNumber": "PO-7090"
+   },
+   "output": {
+    "orderNumber": "PO-7090",
+    "receipts": [
+     {
+      "number": "GR-3440",
+      "orderNumber": "PO-7090",
+      "receivedOn": "2026-12-07",
+      "receivedBy": "J. Moreau",
+      "lines": [
+       {
+        "lineNo": 1,
+        "quantity": "1"
+       },
+       {
+        "lineNo": 2,
+        "quantity": "2"
+       }
+      ]
+     },
+     {
+      "number": "GR-3471",
+      "orderNumber": "PO-7090",
+      "receivedOn": "2026-12-14",
+      "receivedBy": "J. Moreau",
+      "lines": [
+       {
+        "lineNo": 1,
+        "quantity": "1"
+       },
+       {
+        "lineNo": 3,
+        "quantity": "1"
+       }
+      ]
+     }
+    ]
+   },
+   "outcome": "ok",
+   "waitedMs": 238
+  },
+  {
+   "tool": "check_supplier",
+   "input": {
+    "supplierId": "SUP-112"
+   },
+   "output": {
+    "supplier": "Stannard Commercial Ovens",
+    "matches": true,
+    "differences": []
+   },
+   "outcome": "ok",
+   "waitedMs": 1270
+  },
+  {
+   "tool": "check_duplicates",
+   "input": {
+    "supplierId": "SUP-112",
+    "invoiceNumber": "SCO-1029",
+    "invoiceDate": "2026-12-15",
+    "currency": "GBP",
+    "grossTotal": "20298.00"
+   },
+   "output": {
+    "duplicate": null,
+    "comparedWith": 0
+   },
+   "outcome": "ok",
+   "waitedMs": 1091
+  },
+  {
+   "tool": "match_lines",
+   "input": {
+    "orderNumber": "PO-7090",
+    "pairs": [
+     {
+      "invoiceLine": 1,
+      "orderLine": 1
+     },
+     {
+      "invoiceLine": 2,
+      "orderLine": 2
+     },
+     {
+      "invoiceLine": 3,
+      "orderLine": 3
+     }
+    ]
+   },
+   "output": {
+    "agrees": true,
+    "differences": [],
+    "lines": [
+     {
+      "line": 1,
+      "orderLine": 1,
+      "billedQuantity": "2",
+      "receivedQuantity": "2",
+      "billedPrice": "7850.00",
+      "orderedPrice": "7850.00"
+     },
+     {
+      "line": 2,
+      "orderLine": 2,
+      "billedQuantity": "2",
+      "receivedQuantity": "2",
+      "billedPrice": "420.00",
+      "orderedPrice": "420.00"
+     },
+     {
+      "line": 3,
+      "orderLine": 3,
+      "billedQuantity": "1",
+      "receivedQuantity": "1",
+      "billedPrice": "375.00",
+      "orderedPrice": "375.00"
+     }
+    ]
+   },
+   "outcome": "ok",
+   "waitedMs": 728
+  },
+  {
+   "tool": "submit_proposal",
+   "input": {
+    "decision": "approve",
+    "headline": "Approve £20,298.00 to Stannard Commercial Ovens: all checks passed",
+    "explanation": "Invoice SCO-1029 matches order PO-7090 on every price and quantity. The goods came in two deliveries, on 7 and 14 December, and together they cover everything billed. The VAT number and bank account match our records and no duplicate was found, so it can be paid by the due date, 14 January 2027.",
+    "accounts": [],
+    "supplierMessage": null
+   },
+   "output": {
+    "submitted": true,
+    "failedChecks": []
+   },
+   "outcome": "ok",
+   "waitedMs": 2415
+  }
+ ]
+}

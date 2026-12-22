@@ -1,0 +1,368 @@
+{
+ "sampleId": "bank-refrigeration",
+ "model": "claude-opus-5-6",
+ "via": "claude-agent-sdk",
+ "recordedAt": "2026-12-22T19:35:24.524Z",
+ "promptHash": "14775d3028567180",
+ "metrics": {
+  "durationMs": 15734,
+  "costUsd": 0.09901839999999999,
+  "usage": {
+   "inputTokens": 10,
+   "outputTokens": 1945,
+   "cacheReadTokens": 48152,
+   "cacheWrite5mTokens": 0,
+   "cacheWrite1hTokens": 6306
+  }
+ },
+ "steps": [
+  {
+   "tool": "open_invoice",
+   "input": {},
+   "output": {
+    "page": 1,
+    "width": 1240,
+    "height": 1754
+   },
+   "outcome": "ok",
+   "waitedMs": 959
+  },
+  {
+   "tool": "record_invoice",
+   "input": {
+    "header": {
+     "supplierName": {
+      "value": "Dunmore Refrigeration",
+      "box": [
+       84,
+       88,
+       554,
+       130
+      ],
+      "confidence": "high"
+     },
+     "supplierVatNumber": {
+      "value": "GB 000 2109 00",
+      "box": [
+       1004,
+       401,
+       1156,
+       421
+      ],
+      "confidence": "high"
+     },
+     "invoiceNumber": {
+      "value": "DR-4417",
+      "box": [
+       1076,
+       232,
+       1156,
+       252
+      ],
+      "confidence": "high"
+     },
+     "invoiceDate": {
+      "value": "2026-12-11",
+      "box": [
+       1051,
+       274,
+       1156,
+       295
+      ],
+      "confidence": "high"
+     },
+     "dueDate": {
+      "value": "2027-01-10",
+      "box": [
+       1047,
+       316,
+       1156,
+       337
+      ],
+      "confidence": "high"
+     },
+     "orderNumber": {
+      "value": "PO-7070",
+      "box": [
+       1071,
+       358,
+       1156,
+       379
+      ],
+      "confidence": "high"
+     },
+     "currency": {
+      "value": "GBP",
+      "box": [
+       1024,
+       875,
+       1156,
+       904
+      ],
+      "confidence": "high"
+     },
+     "bankAccount": {
+      "value": "00-00-61 77120934",
+      "box": [
+       115,
+       868,
+       299,
+       890
+      ],
+      "confidence": "high"
+     },
+     "netTotal": {
+      "value": "1424.00",
+      "box": [
+       1058,
+       751,
+       1156,
+       773
+      ],
+      "confidence": "high"
+     },
+     "taxTotal": {
+      "value": "284.80",
+      "box": [
+       1075,
+       809,
+       1156,
+       831
+      ],
+      "confidence": "high"
+     },
+     "grossTotal": {
+      "value": "1708.80",
+      "box": [
+       1024,
+       875,
+       1156,
+       904
+      ],
+      "confidence": "high"
+     }
+    },
+    "lines": [
+     {
+      "description": "Undercounter refrigerator 150 L, stainless",
+      "quantity": "2",
+      "unitPrice": "642.00",
+      "amount": "1284.00",
+      "taxRate": "20",
+      "box": [
+       84,
+       564,
+       1156,
+       592
+      ],
+      "confidence": "high"
+     },
+     {
+      "description": "Install and commission on site",
+      "quantity": "1",
+      "unitPrice": "140.00",
+      "amount": "140.00",
+      "taxRate": "20",
+      "box": [
+       84,
+       636,
+       1156,
+       664
+      ],
+      "confidence": "high"
+     }
+    ],
+    "embeddedInstructions": []
+   },
+   "output": {
+    "recorded": true,
+    "sumsAgree": true,
+    "problems": []
+   },
+   "outcome": "ok",
+   "waitedMs": 5270
+  },
+  {
+   "tool": "find_supplier",
+   "input": {
+    "query": "Dunmore Refrigeration"
+   },
+   "output": {
+    "suppliers": [
+     {
+      "id": "SUP-109",
+      "name": "Dunmore Refrigeration",
+      "vatNumber": "GB 000 2109 00",
+      "country": "GB",
+      "currency": "GBP",
+      "phone": "020 7946 0109",
+      "email": "accounts@dunmore-cold.example",
+      "bankAccount": "ending 2030"
+     }
+    ]
+   },
+   "outcome": "ok",
+   "waitedMs": 431
+  },
+  {
+   "tool": "find_purchase_orders",
+   "input": {
+    "orderNumber": "PO-7070",
+    "supplierId": null
+   },
+   "output": {
+    "orders": [
+     {
+      "number": "PO-7070",
+      "supplierId": "SUP-109",
+      "currency": "GBP",
+      "orderedOn": "2026-11-26",
+      "requester": "Kitchen",
+      "lines": [
+       {
+        "lineNo": 1,
+        "description": "Undercounter fridge, 150 litre",
+        "unit": "each",
+        "quantity": "2",
+        "unitPrice": "642.00"
+       },
+       {
+        "lineNo": 2,
+        "description": "Installation",
+        "unit": "each",
+        "quantity": "1",
+        "unitPrice": "140.00"
+       }
+      ]
+     }
+    ]
+   },
+   "outcome": "ok",
+   "waitedMs": 527
+  },
+  {
+   "tool": "find_goods_receipts",
+   "input": {
+    "orderNumber": "PO-7070"
+   },
+   "output": {
+    "orderNumber": "PO-7070",
+    "receipts": [
+     {
+      "number": "GR-3455",
+      "orderNumber": "PO-7070",
+      "receivedOn": "2026-12-10",
+      "receivedBy": "J. Moreau",
+      "lines": [
+       {
+        "lineNo": 1,
+        "quantity": "2"
+       },
+       {
+        "lineNo": 2,
+        "quantity": "1"
+       }
+      ]
+     }
+    ]
+   },
+   "outcome": "ok",
+   "waitedMs": 243
+  },
+  {
+   "tool": "check_supplier",
+   "input": {
+    "supplierId": "SUP-109"
+   },
+   "output": {
+    "supplier": "Dunmore Refrigeration",
+    "matches": false,
+    "differences": [
+     {
+      "title": "Bank account differs from the supplier record",
+      "detail": "The invoice asks for payment to an account ending 0934. The account on file is the one ending 2030. Call the supplier on 020 7946 0109, the number on file, not one printed on the invoice."
+     }
+    ]
+   },
+   "outcome": "ok",
+   "waitedMs": 1151
+  },
+  {
+   "tool": "check_duplicates",
+   "input": {
+    "supplierId": "SUP-109",
+    "invoiceNumber": "DR-4417",
+    "invoiceDate": "2026-12-11",
+    "currency": "GBP",
+    "grossTotal": "1708.80"
+   },
+   "output": {
+    "duplicate": null,
+    "comparedWith": 1
+   },
+   "outcome": "ok",
+   "waitedMs": 1051
+  },
+  {
+   "tool": "match_lines",
+   "input": {
+    "orderNumber": "PO-7070",
+    "pairs": [
+     {
+      "invoiceLine": 1,
+      "orderLine": 1
+     },
+     {
+      "invoiceLine": 2,
+      "orderLine": 2
+     }
+    ]
+   },
+   "output": {
+    "agrees": true,
+    "differences": [],
+    "lines": [
+     {
+      "line": 1,
+      "orderLine": 1,
+      "billedQuantity": "2",
+      "receivedQuantity": "2",
+      "billedPrice": "642.00",
+      "orderedPrice": "642.00"
+     },
+     {
+      "line": 2,
+      "orderLine": 2,
+      "billedQuantity": "1",
+      "receivedQuantity": "1",
+      "billedPrice": "140.00",
+      "orderedPrice": "140.00"
+     }
+    ]
+   },
+   "outcome": "ok",
+   "waitedMs": 621
+  },
+  {
+   "tool": "submit_proposal",
+   "input": {
+    "decision": "hold",
+    "headline": "Bank account changed: confirm by phone before paying £1,708.80",
+    "explanation": "The invoice asks for payment to a new account ending 0934, but the account on file for Dunmore Refrigeration ends 2030. Call the supplier on 020 7946 0109, the number on file, and do not pay or update the record until they confirm the change. Everything else agrees: prices and quantities match PO-7070 and receipt GR-3455, and no duplicate was found.",
+    "accounts": [],
+    "supplierMessage": null
+   },
+   "output": {
+    "submitted": true,
+    "failedChecks": [
+     {
+      "title": "Bank account differs from the supplier record",
+      "detail": "The invoice asks for payment to an account ending 0934. The account on file is the one ending 2030. Call the supplier on 020 7946 0109, the number on file, not one printed on the invoice."
+     }
+    ]
+   },
+   "outcome": "ok",
+   "waitedMs": 2447
+  }
+ ]
+}

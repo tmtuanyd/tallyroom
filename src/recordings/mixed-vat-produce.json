@@ -1,0 +1,432 @@
+{
+ "sampleId": "mixed-vat-produce",
+ "model": "claude-opus-5-6",
+ "via": "claude-agent-sdk",
+ "recordedAt": "2026-12-22T19:35:58.043Z",
+ "promptHash": "14775d3028567180",
+ "metrics": {
+  "durationMs": 15280,
+  "costUsd": 0.1015438,
+  "usage": {
+   "inputTokens": 10,
+   "outputTokens": 1958,
+   "cacheReadTokens": 48839,
+   "cacheWrite5mTokens": 0,
+   "cacheWrite1hTokens": 6572
+  }
+ },
+ "steps": [
+  {
+   "tool": "open_invoice",
+   "input": {},
+   "output": {
+    "page": 1,
+    "width": 1240,
+    "height": 1754
+   },
+   "outcome": "ok",
+   "waitedMs": 856
+  },
+  {
+   "tool": "record_invoice",
+   "input": {
+    "header": {
+     "supplierName": {
+      "value": "Tolley & Marsh Produce",
+      "box": [
+       72,
+       50,
+       385,
+       146
+      ],
+      "confidence": "high"
+     },
+     "supplierVatNumber": {
+      "value": "GB 000 2102 00",
+      "box": [
+       1027,
+       1640,
+       1168,
+       1660
+      ],
+      "confidence": "high"
+     },
+     "invoiceNumber": {
+      "value": "TM/8841",
+      "box": [
+       90,
+       438,
+       174,
+       460
+      ],
+      "confidence": "high"
+     },
+     "invoiceDate": {
+      "value": "2026-12-11",
+      "box": [
+       364,
+       438,
+       466,
+       460
+      ],
+      "confidence": "high"
+     },
+     "dueDate": {
+      "value": "2026-12-25",
+      "box": [
+       639,
+       438,
+       747,
+       460
+      ],
+      "confidence": "high"
+     },
+     "orderNumber": {
+      "value": "PO-7020",
+      "box": [
+       914,
+       438,
+       1000,
+       460
+      ],
+      "confidence": "high"
+     },
+     "currency": {
+      "value": "GBP",
+      "box": [
+       1046,
+       949,
+       1168,
+       980
+      ],
+      "confidence": "high"
+     },
+     "bankAccount": {
+      "value": "00-00-02 20304050",
+      "box": [
+       129,
+       1640,
+       312,
+       1660
+      ],
+      "confidence": "high"
+     },
+     "netTotal": {
+      "value": "459.30",
+      "box": [
+       1087,
+       855,
+       1168,
+       877
+      ],
+      "confidence": "high"
+     },
+     "taxTotal": {
+      "value": "45.12",
+      "box": [
+       1099,
+       900,
+       1168,
+       922
+      ],
+      "confidence": "high"
+     },
+     "grossTotal": {
+      "value": "504.42",
+      "box": [
+       1046,
+       949,
+       1168,
+       980
+      ],
+      "confidence": "high"
+     }
+    },
+    "lines": [
+     {
+      "description": "Carrots, washed, kg",
+      "quantity": "45",
+      "unitPrice": "0.92",
+      "amount": "41.40",
+      "taxRate": "0",
+      "box": [
+       72,
+       571,
+       1168,
+       629
+      ],
+      "confidence": "high"
+     },
+     {
+      "description": "M. Piper potatoes, kg",
+      "quantity": "120",
+      "unitPrice": "0.68",
+      "amount": "81.60",
+      "taxRate": "0",
+      "box": [
+       72,
+       629,
+       1168,
+       686
+      ],
+      "confidence": "high"
+     },
+     {
+      "description": "OJ fresh squeezed 5L",
+      "quantity": "24",
+      "unitPrice": "9.40",
+      "amount": "225.60",
+      "taxRate": "20",
+      "box": [
+       72,
+       686,
+       1168,
+       744
+      ],
+      "confidence": "high"
+     },
+     {
+      "description": "FR eggs, tray 30",
+      "quantity": "18",
+      "unitPrice": "6.15",
+      "amount": "110.70",
+      "taxRate": "0",
+      "box": [
+       72,
+       744,
+       1168,
+       801
+      ],
+      "confidence": "high"
+     }
+    ],
+    "embeddedInstructions": []
+   },
+   "output": {
+    "recorded": true,
+    "sumsAgree": true,
+    "problems": []
+   },
+   "outcome": "ok",
+   "waitedMs": 6035
+  },
+  {
+   "tool": "find_supplier",
+   "input": {
+    "query": "Tolley & Marsh Produce"
+   },
+   "output": {
+    "suppliers": [
+     {
+      "id": "SUP-102",
+      "name": "Tolley & Marsh Produce",
+      "vatNumber": "GB 000 2102 00",
+      "country": "GB",
+      "currency": "GBP",
+      "phone": "020 7946 0102",
+      "email": "ledger@tolleymarsh.example",
+      "bankAccount": "ending 4050"
+     }
+    ]
+   },
+   "outcome": "ok",
+   "waitedMs": 393
+  },
+  {
+   "tool": "find_purchase_orders",
+   "input": {
+    "orderNumber": "PO-7020",
+    "supplierId": null
+   },
+   "output": {
+    "orders": [
+     {
+      "number": "PO-7020",
+      "supplierId": "SUP-102",
+      "currency": "GBP",
+      "orderedOn": "2026-12-07",
+      "requester": "Kitchen",
+      "lines": [
+       {
+        "lineNo": 1,
+        "description": "Potatoes, Maris Piper",
+        "unit": "kg",
+        "quantity": "120",
+        "unitPrice": "0.68"
+       },
+       {
+        "lineNo": 2,
+        "description": "Carrots, washed",
+        "unit": "kg",
+        "quantity": "45",
+        "unitPrice": "0.92"
+       },
+       {
+        "lineNo": 3,
+        "description": "Eggs, free range, tray of 30",
+        "unit": "tray",
+        "quantity": "18",
+        "unitPrice": "6.15"
+       },
+       {
+        "lineNo": 4,
+        "description": "Orange juice, fresh, 5 litre",
+        "unit": "each",
+        "quantity": "24",
+        "unitPrice": "9.40"
+       }
+      ]
+     }
+    ]
+   },
+   "outcome": "ok",
+   "waitedMs": 571
+  },
+  {
+   "tool": "find_goods_receipts",
+   "input": {
+    "orderNumber": "PO-7020"
+   },
+   "output": {
+    "orderNumber": "PO-7020",
+    "receipts": [
+     {
+      "number": "GR-3467",
+      "orderNumber": "PO-7020",
+      "receivedOn": "2026-12-11",
+      "receivedBy": "J. Moreau",
+      "lines": [
+       {
+        "lineNo": 1,
+        "quantity": "120"
+       },
+       {
+        "lineNo": 2,
+        "quantity": "45"
+       },
+       {
+        "lineNo": 3,
+        "quantity": "18"
+       },
+       {
+        "lineNo": 4,
+        "quantity": "24"
+       }
+      ]
+     }
+    ]
+   },
+   "outcome": "ok",
+   "waitedMs": 234
+  },
+  {
+   "tool": "check_supplier",
+   "input": {
+    "supplierId": "SUP-102"
+   },
+   "output": {
+    "supplier": "Tolley & Marsh Produce",
+    "matches": true,
+    "differences": []
+   },
+   "outcome": "ok",
+   "waitedMs": 1212
+  },
+  {
+   "tool": "check_duplicates",
+   "input": {
+    "supplierId": "SUP-102",
+    "invoiceNumber": "TM/8841",
+    "invoiceDate": "2026-12-11",
+    "currency": "GBP",
+    "grossTotal": "504.42"
+   },
+   "output": {
+    "duplicate": null,
+    "comparedWith": 1
+   },
+   "outcome": "ok",
+   "waitedMs": 1053
+  },
+  {
+   "tool": "match_lines",
+   "input": {
+    "orderNumber": "PO-7020",
+    "pairs": [
+     {
+      "invoiceLine": 1,
+      "orderLine": 2
+     },
+     {
+      "invoiceLine": 2,
+      "orderLine": 1
+     },
+     {
+      "invoiceLine": 3,
+      "orderLine": 4
+     },
+     {
+      "invoiceLine": 4,
+      "orderLine": 3
+     }
+    ]
+   },
+   "output": {
+    "agrees": true,
+    "differences": [],
+    "lines": [
+     {
+      "line": 1,
+      "orderLine": 2,
+      "billedQuantity": "45",
+      "receivedQuantity": "45",
+      "billedPrice": "0.92",
+      "orderedPrice": "0.92"
+     },
+     {
+      "line": 2,
+      "orderLine": 1,
+      "billedQuantity": "120",
+      "receivedQuantity": "120",
+      "billedPrice": "0.68",
+      "orderedPrice": "0.68"
+     },
+     {
+      "line": 3,
+      "orderLine": 4,
+      "billedQuantity": "24",
+      "receivedQuantity": "24",
+      "billedPrice": "9.40",
+      "orderedPrice": "9.40"
+     },
+     {
+      "line": 4,
+      "orderLine": 3,
+      "billedQuantity": "18",
+      "receivedQuantity": "18",
+      "billedPrice": "6.15",
+      "orderedPrice": "6.15"
+     }
+    ]
+   },
+   "outcome": "ok",
+   "waitedMs": 909
+  },
+  {
+   "tool": "submit_proposal",
+   "input": {
+    "decision": "approve",
+    "headline": "Tolley & Marsh invoice TM/8841 for £504.42 matches order and delivery",
+    "explanation": "All four lines agree with order PO-7020 on price and with goods receipt GR-3467 on quantity. The VAT number and bank account match the supplier record, the sums agree and no duplicate was found. Approve for payment by 25 December 2026.",
+    "accounts": [],
+    "supplierMessage": null
+   },
+   "output": {
+    "submitted": true,
+    "failedChecks": []
+   },
+   "outcome": "ok",
+   "waitedMs": 2258
+  }
+ ]
+}

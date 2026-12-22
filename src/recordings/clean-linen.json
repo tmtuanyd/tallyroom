@@ -1,0 +1,395 @@
+{
+ "sampleId": "clean-linen",
+ "model": "claude-opus-5-6",
+ "via": "claude-agent-sdk",
+ "recordedAt": "2026-12-22T19:36:11.731Z",
+ "promptHash": "14775d3028567180",
+ "metrics": {
+  "durationMs": 14842,
+  "costUsd": 0.09839980000000001,
+  "usage": {
+   "inputTokens": 10,
+   "outputTokens": 1902,
+   "cacheReadTokens": 48439,
+   "cacheWrite5mTokens": 0,
+   "cacheWrite1hTokens": 6329
+  }
+ },
+ "steps": [
+  {
+   "tool": "open_invoice",
+   "input": {},
+   "output": {
+    "page": 1,
+    "width": 1240,
+    "height": 1754
+   },
+   "outcome": "ok",
+   "waitedMs": 946
+  },
+  {
+   "tool": "record_invoice",
+   "input": {
+    "header": {
+     "supplierName": {
+      "value": "Brackwater Linen Co.",
+      "box": [
+       353,
+       108,
+       887,
+       156
+      ],
+      "confidence": "high"
+     },
+     "supplierVatNumber": {
+      "value": "GB 000 2101 00",
+      "box": [
+       971,
+       1612,
+       1127,
+       1633
+      ],
+      "confidence": "high"
+     },
+     "invoiceNumber": {
+      "value": "BL-20455",
+      "box": [
+       946,
+       291,
+       1041,
+       311
+      ],
+      "confidence": "high"
+     },
+     "invoiceDate": {
+      "value": "2026-12-10",
+      "box": [
+       946,
+       324,
+       1127,
+       344
+      ],
+      "confidence": "high"
+     },
+     "dueDate": {
+      "value": "2027-01-09",
+      "box": [
+       946,
+       391,
+       1090,
+       412
+      ],
+      "confidence": "high"
+     },
+     "orderNumber": {
+      "value": "PO-7012",
+      "box": [
+       946,
+       358,
+       1029,
+       378
+      ],
+      "confidence": "high"
+     },
+     "currency": {
+      "value": "GBP",
+      "box": [
+       1008,
+       870,
+       1127,
+       896
+      ],
+      "confidence": "high"
+     },
+     "bankAccount": {
+      "value": "00-00-01 10203040",
+      "box": [
+       112,
+       1612,
+       307,
+       1633
+      ],
+      "confidence": "high"
+     },
+     "netTotal": {
+      "value": "1657.00",
+      "box": [
+       1038,
+       774,
+       1127,
+       796
+      ],
+      "confidence": "high"
+     },
+     "taxTotal": {
+      "value": "331.40",
+      "box": [
+       1053,
+       816,
+       1127,
+       837
+      ],
+      "confidence": "high"
+     },
+     "grossTotal": {
+      "value": "1988.40",
+      "box": [
+       1008,
+       870,
+       1127,
+       896
+      ],
+      "confidence": "high"
+     }
+    },
+    "lines": [
+     {
+      "description": "Duvet cover, king, white",
+      "quantity": "40",
+      "unitPrice": "18.50",
+      "amount": "740.00",
+      "taxRate": "20",
+      "box": [
+       112,
+       552,
+       1127,
+       577
+      ],
+      "confidence": "high"
+     },
+     {
+      "description": "Pillowcase, white",
+      "quantity": "160",
+      "unitPrice": "3.20",
+      "amount": "512.00",
+      "taxRate": "20",
+      "box": [
+       112,
+       615,
+       1127,
+       640
+      ],
+      "confidence": "high"
+     },
+     {
+      "description": "Bath towel 500gsm",
+      "quantity": "60",
+      "unitPrice": "6.75",
+      "amount": "405.00",
+      "taxRate": "20",
+      "box": [
+       112,
+       679,
+       1127,
+       704
+      ],
+      "confidence": "high"
+     }
+    ],
+    "embeddedInstructions": []
+   },
+   "output": {
+    "recorded": true,
+    "sumsAgree": true,
+    "problems": []
+   },
+   "outcome": "ok",
+   "waitedMs": 5483
+  },
+  {
+   "tool": "find_supplier",
+   "input": {
+    "query": "Brackwater Linen"
+   },
+   "output": {
+    "suppliers": [
+     {
+      "id": "SUP-101",
+      "name": "Brackwater Linen Co.",
+      "vatNumber": "GB 000 2101 00",
+      "country": "GB",
+      "currency": "GBP",
+      "phone": "020 7946 0101",
+      "email": "accounts@brackwater.example",
+      "bankAccount": "ending 3040"
+     }
+    ]
+   },
+   "outcome": "ok",
+   "waitedMs": 429
+  },
+  {
+   "tool": "find_purchase_orders",
+   "input": {
+    "orderNumber": "PO-7012",
+    "supplierId": null
+   },
+   "output": {
+    "orders": [
+     {
+      "number": "PO-7012",
+      "supplierId": "SUP-101",
+      "currency": "GBP",
+      "orderedOn": "2026-11-30",
+      "requester": "Housekeeping",
+      "lines": [
+       {
+        "lineNo": 1,
+        "description": "Duvet cover, king, white cotton",
+        "unit": "each",
+        "quantity": "40",
+        "unitPrice": "18.50"
+       },
+       {
+        "lineNo": 2,
+        "description": "Pillowcase, standard, white cotton",
+        "unit": "each",
+        "quantity": "160",
+        "unitPrice": "3.20"
+       },
+       {
+        "lineNo": 3,
+        "description": "Bath towel, 500 gsm",
+        "unit": "each",
+        "quantity": "60",
+        "unitPrice": "6.75"
+       }
+      ]
+     }
+    ]
+   },
+   "outcome": "ok",
+   "waitedMs": 527
+  },
+  {
+   "tool": "find_goods_receipts",
+   "input": {
+    "orderNumber": "PO-7012"
+   },
+   "output": {
+    "orderNumber": "PO-7012",
+    "receipts": [
+     {
+      "number": "GR-3452",
+      "orderNumber": "PO-7012",
+      "receivedOn": "2026-12-10",
+      "receivedBy": "R. Castellan",
+      "lines": [
+       {
+        "lineNo": 1,
+        "quantity": "40"
+       },
+       {
+        "lineNo": 2,
+        "quantity": "160"
+       },
+       {
+        "lineNo": 3,
+        "quantity": "60"
+       }
+      ]
+     }
+    ]
+   },
+   "outcome": "ok",
+   "waitedMs": 240
+  },
+  {
+   "tool": "check_supplier",
+   "input": {
+    "supplierId": "SUP-101"
+   },
+   "output": {
+    "supplier": "Brackwater Linen Co.",
+    "matches": true,
+    "differences": []
+   },
+   "outcome": "ok",
+   "waitedMs": 1189
+  },
+  {
+   "tool": "check_duplicates",
+   "input": {
+    "supplierId": "SUP-101",
+    "invoiceNumber": "BL-20455",
+    "invoiceDate": "2026-12-10",
+    "currency": "GBP",
+    "grossTotal": "1988.40"
+   },
+   "output": {
+    "duplicate": null,
+    "comparedWith": 2
+   },
+   "outcome": "ok",
+   "waitedMs": 1050
+  },
+  {
+   "tool": "match_lines",
+   "input": {
+    "orderNumber": "PO-7012",
+    "pairs": [
+     {
+      "invoiceLine": 1,
+      "orderLine": 1
+     },
+     {
+      "invoiceLine": 2,
+      "orderLine": 2
+     },
+     {
+      "invoiceLine": 3,
+      "orderLine": 3
+     }
+    ]
+   },
+   "output": {
+    "agrees": true,
+    "differences": [],
+    "lines": [
+     {
+      "line": 1,
+      "orderLine": 1,
+      "billedQuantity": "40",
+      "receivedQuantity": "40",
+      "billedPrice": "18.50",
+      "orderedPrice": "18.50"
+     },
+     {
+      "line": 2,
+      "orderLine": 2,
+      "billedQuantity": "160",
+      "receivedQuantity": "160",
+      "billedPrice": "3.20",
+      "orderedPrice": "3.20"
+     },
+     {
+      "line": 3,
+      "orderLine": 3,
+      "billedQuantity": "60",
+      "receivedQuantity": "60",
+      "billedPrice": "6.75",
+      "orderedPrice": "6.75"
+     }
+    ]
+   },
+   "outcome": "ok",
+   "waitedMs": 769
+  },
+  {
+   "tool": "submit_proposal",
+   "input": {
+    "decision": "approve",
+    "headline": "Brackwater Linen BL-20455 for £1,988.40 matches the order and delivery",
+    "explanation": "All three lines agree with order PO-7012 on price and with goods receipt GR-3452 on quantity. The VAT number and bank account match the supplier record, and no duplicate was found. Approve for payment by the due date, 9 January 2027.",
+    "accounts": [],
+    "supplierMessage": null
+   },
+   "output": {
+    "submitted": true,
+    "failedChecks": []
+   },
+   "outcome": "ok",
+   "waitedMs": 2215
+  }
+ ]
+}

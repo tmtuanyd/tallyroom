@@ -2,17 +2,17 @@
  "sampleId": "poor-scan-dairy",
  "model": "claude-opus-5-6",
  "via": "claude-agent-sdk",
- "recordedAt": "2026-12-22T15:47:29.988Z",
+ "recordedAt": "2026-12-22T19:35:06.433Z",
  "promptHash": "14775d3028567180",
  "metrics": {
-  "durationMs": 16133,
-  "costUsd": 0.0992242,
+  "durationMs": 15535,
+  "costUsd": 0.1509732,
   "usage": {
    "inputTokens": 10,
-   "outputTokens": 1940,
-   "cacheReadTokens": 48441,
+   "outputTokens": 1958,
+   "cacheReadTokens": 41866,
    "cacheWrite5mTokens": 0,
-   "cacheWrite1hTokens": 6337
+   "cacheWrite1hTokens": 12925
   }
  },
  "steps": [
@@ -25,7 +25,7 @@
     "height": 1754
    },
    "outcome": "ok",
-   "waitedMs": 885
+   "waitedMs": 1177
   },
   {
    "tool": "record_invoice",
@@ -34,10 +34,10 @@
      "supplierName": {
       "value": "Harrow Vale Dairy",
       "box": [
-       105,
-       88,
-       522,
-       148
+       106,
+       89,
+       521,
+       147
       ],
       "confidence": "high"
      },
@@ -46,8 +46,8 @@
       "box": [
        166,
        1242,
-       323,
-       1269
+       322,
+       1268
       ],
       "confidence": "high"
      },
@@ -64,9 +64,9 @@
      "invoiceDate": {
       "value": "2026-12-14",
       "box": [
-       1049,
-       343,
-       1164,
+       1050,
+       344,
+       1163,
        370
       ],
       "confidence": "high"
@@ -74,7 +74,7 @@
      "dueDate": {
       "value": "2026-12-28",
       "box": [
-       1047,
+       1048,
        429,
        1165,
        456
@@ -84,7 +84,7 @@
      "orderNumber": {
       "value": "PO-7061",
       "box": [
-       1048,
+       1049,
        386,
        1133,
        411
@@ -94,9 +94,9 @@
      "currency": {
       "value": "GBP",
       "box": [
-       1033,
+       1034,
        947,
-       1137,
+       1136,
        977
       ],
       "confidence": "high"
@@ -104,7 +104,7 @@
      "bankAccount": {
       "value": "00-00-07 70809010",
       "box": [
-       141,
+       142,
        1207,
        341,
        1235
@@ -114,9 +114,9 @@
      "netTotal": {
       "value": "722.80",
       "box": [
-       1055,
+       1056,
        840,
-       1140,
+       1139,
        866
       ],
       "confidence": "high"
@@ -124,9 +124,9 @@
      "taxTotal": {
       "value": "0.00",
       "box": [
-       1078,
-       893,
-       1139,
+       1079,
+       894,
+       1138,
        919
       ],
       "confidence": "high"
@@ -134,9 +134,9 @@
      "grossTotal": {
       "value": "722.80",
       "box": [
-       1033,
+       1034,
        947,
-       1137,
+       1136,
        977
       ],
       "confidence": "high"
@@ -150,7 +150,7 @@
       "amount": "318.60",
       "taxRate": "0",
       "box": [
-       95,
+       96,
        570,
        1160,
        646
@@ -164,7 +164,7 @@
       "amount": "284.80",
       "taxRate": "0",
       "box": [
-       93,
+       94,
        640,
        1158,
        716
@@ -178,7 +178,7 @@
       "amount": "119.40",
       "taxRate": "0",
       "box": [
-       91,
+       92,
        710,
        1157,
        787
@@ -194,7 +194,7 @@
     "problems": []
    },
    "outcome": "ok",
-   "waitedMs": 5879
+   "waitedMs": 5462
   },
   {
    "tool": "find_supplier",
@@ -292,7 +292,7 @@
     ]
    },
    "outcome": "ok",
-   "waitedMs": 241
+   "waitedMs": 240
   },
   {
    "tool": "check_supplier",
@@ -305,7 +305,7 @@
     "differences": []
    },
    "outcome": "ok",
-   "waitedMs": 1302
+   "waitedMs": 1165
   },
   {
    "tool": "check_duplicates",
@@ -373,14 +373,14 @@
     ]
    },
    "outcome": "ok",
-   "waitedMs": 767
+   "waitedMs": 765
   },
   {
    "tool": "submit_proposal",
    "input": {
     "decision": "approve",
-    "headline": "Harrow Vale Dairy invoice for £722.80 matches order and delivery",
-    "explanation": "All three lines on HVD 55219 agree with order PO-7061 on price and with goods receipt GR-3474 on quantity. The VAT number and bank account match the supplier record, and no duplicate was found. Approve for payment by the due date, 28 December 2026.",
+    "headline": "Harrow Vale Dairy HVD 55219: £722.80 matches order and delivery, ready to approve",
+    "explanation": "All three lines match order PO-7061 on price and goods receipt GR-3474 on quantity. The VAT number and bank account match the supplier record, and no duplicate was found. Approve £722.80 for payment by the due date, 28 December 2026.",
     "accounts": [],
     "supplierMessage": null
    },
@@ -389,7 +389,7 @@
     "failedChecks": []
    },
    "outcome": "ok",
-   "waitedMs": 2629
+   "waitedMs": 2325
   }
  ]
 }

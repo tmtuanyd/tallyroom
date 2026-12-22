@@ -1,0 +1,371 @@
+{
+ "sampleId": "currency-tableware",
+ "model": "claude-opus-5-6",
+ "via": "claude-agent-sdk",
+ "recordedAt": "2026-12-22T19:35:42.762Z",
+ "promptHash": "14775d3028567180",
+ "metrics": {
+  "durationMs": 17239,
+  "costUsd": 0.106072,
+  "usage": {
+   "inputTokens": 10,
+   "outputTokens": 2202,
+   "cacheReadTokens": 48160,
+   "cacheWrite5mTokens": 0,
+   "cacheWrite1hTokens": 6545
+  }
+ },
+ "steps": [
+  {
+   "tool": "open_invoice",
+   "input": {},
+   "output": {
+    "page": 1,
+    "width": 1240,
+    "height": 1754
+   },
+   "outcome": "ok",
+   "waitedMs": 897
+  },
+  {
+   "tool": "record_invoice",
+   "input": {
+    "header": {
+     "supplierName": {
+      "value": "Halcyon Tableware B.V.",
+      "box": [
+       94,
+       104,
+       828,
+       270
+      ],
+      "confidence": "high"
+     },
+     "supplierVatNumber": {
+      "value": "NL 000000111B00",
+      "box": [
+       819,
+       484,
+       987,
+       504
+      ],
+      "confidence": "high"
+     },
+     "invoiceNumber": {
+      "value": "HT-26-0318",
+      "box": [
+       93,
+       388,
+       202,
+       409
+      ],
+      "confidence": "high"
+     },
+     "invoiceDate": {
+      "value": "2026-12-04",
+      "box": [
+       456,
+       388,
+       623,
+       409
+      ],
+      "confidence": "high"
+     },
+     "dueDate": {
+      "value": "2027-01-03",
+      "box": [
+       819,
+       388,
+       965,
+       411
+      ],
+      "confidence": "high"
+     },
+     "orderNumber": {
+      "value": "PO-7081",
+      "box": [
+       456,
+       484,
+       533,
+       504
+      ],
+      "confidence": "high"
+     },
+     "currency": {
+      "value": "EUR",
+      "box": [
+       874,
+       1054,
+       960,
+       1093
+      ],
+      "confidence": "high"
+     },
+     "bankAccount": {
+      "value": "NL00 TEST 0000 0011 11",
+      "box": [
+       952,
+       1635,
+       1147,
+       1654
+      ],
+      "confidence": "high"
+     },
+     "netTotal": {
+      "value": "1483.20",
+      "box": [
+       1064,
+       945,
+       1147,
+       967
+      ],
+      "confidence": "high"
+     },
+     "taxTotal": {
+      "value": "0.00",
+      "box": [
+       1104,
+       993,
+       1147,
+       1015
+      ],
+      "confidence": "high"
+     },
+     "grossTotal": {
+      "value": "1483.20",
+      "box": [
+       970,
+       1054,
+       1147,
+       1096
+      ],
+      "confidence": "high"
+     }
+    },
+    "lines": [
+     {
+      "description": "Dinner plate 27 cm, coupe, white",
+      "quantity": "144",
+      "unitPrice": "6.20",
+      "amount": "892.80",
+      "taxRate": "0",
+      "box": [
+       93,
+       744,
+       1147,
+       774
+      ],
+      "confidence": "high"
+     },
+     {
+      "description": "Side plate 17 cm, coupe, white",
+      "quantity": "144",
+      "unitPrice": "4.10",
+      "amount": "590.40",
+      "taxRate": "0",
+      "box": [
+       93,
+       819,
+       1147,
+       849
+      ],
+      "confidence": "high"
+     }
+    ],
+    "embeddedInstructions": []
+   },
+   "output": {
+    "recorded": true,
+    "sumsAgree": true,
+    "problems": []
+   },
+   "outcome": "ok",
+   "waitedMs": 5254
+  },
+  {
+   "tool": "find_supplier",
+   "input": {
+    "query": "Halcyon Tableware"
+   },
+   "output": {
+    "suppliers": [
+     {
+      "id": "SUP-111",
+      "name": "Halcyon Tableware B.V.",
+      "vatNumber": "NL 000000111B00",
+      "country": "NL",
+      "currency": "GBP",
+      "phone": "+31 20 555 0111",
+      "email": "finance@halcyontableware.example",
+      "bankAccount": "ending 1111"
+     }
+    ]
+   },
+   "outcome": "ok",
+   "waitedMs": 383
+  },
+  {
+   "tool": "find_purchase_orders",
+   "input": {
+    "orderNumber": "PO-7081",
+    "supplierId": null
+   },
+   "output": {
+    "orders": [
+     {
+      "number": "PO-7081",
+      "supplierId": "SUP-111",
+      "currency": "GBP",
+      "orderedOn": "2026-11-19",
+      "requester": "Food and beverage",
+      "lines": [
+       {
+        "lineNo": 1,
+        "description": "Dinner plate, 27 cm",
+        "unit": "each",
+        "quantity": "144",
+        "unitPrice": "6.20"
+       },
+       {
+        "lineNo": 2,
+        "description": "Side plate, 17 cm",
+        "unit": "each",
+        "quantity": "144",
+        "unitPrice": "4.10"
+       }
+      ]
+     }
+    ]
+   },
+   "outcome": "ok",
+   "waitedMs": 575
+  },
+  {
+   "tool": "find_goods_receipts",
+   "input": {
+    "orderNumber": "PO-7081"
+   },
+   "output": {
+    "orderNumber": "PO-7081",
+    "receipts": [
+     {
+      "number": "GR-3439",
+      "orderNumber": "PO-7081",
+      "receivedOn": "2026-12-07",
+      "receivedBy": "J. Moreau",
+      "lines": [
+       {
+        "lineNo": 1,
+        "quantity": "144"
+       },
+       {
+        "lineNo": 2,
+        "quantity": "144"
+       }
+      ]
+     }
+    ]
+   },
+   "outcome": "ok",
+   "waitedMs": 239
+  },
+  {
+   "tool": "check_supplier",
+   "input": {
+    "supplierId": "SUP-111"
+   },
+   "output": {
+    "supplier": "Halcyon Tableware B.V.",
+    "matches": true,
+    "differences": []
+   },
+   "outcome": "ok",
+   "waitedMs": 1219
+  },
+  {
+   "tool": "check_duplicates",
+   "input": {
+    "supplierId": "SUP-111",
+    "invoiceNumber": "HT-26-0318",
+    "invoiceDate": "2026-12-04",
+    "currency": "EUR",
+    "grossTotal": "1483.20"
+   },
+   "output": {
+    "duplicate": null,
+    "comparedWith": 0
+   },
+   "outcome": "ok",
+   "waitedMs": 1051
+  },
+  {
+   "tool": "match_lines",
+   "input": {
+    "orderNumber": "PO-7081",
+    "pairs": [
+     {
+      "invoiceLine": 1,
+      "orderLine": 1
+     },
+     {
+      "invoiceLine": 2,
+      "orderLine": 2
+     }
+    ]
+   },
+   "output": {
+    "agrees": false,
+    "differences": [
+     {
+      "title": "Invoiced in EUR, ordered in GBP",
+      "detail": "Order PO-7081 was agreed in GBP. The figures look the same but are not worth the same."
+     }
+    ],
+    "lines": [
+     {
+      "line": 1,
+      "orderLine": 1,
+      "billedQuantity": "144",
+      "receivedQuantity": "144",
+      "billedPrice": "6.20",
+      "orderedPrice": "6.20"
+     },
+     {
+      "line": 2,
+      "orderLine": 2,
+      "billedQuantity": "144",
+      "receivedQuantity": "144",
+      "billedPrice": "4.10",
+      "orderedPrice": "4.10"
+     }
+    ]
+   },
+   "outcome": "ok",
+   "waitedMs": 623
+  },
+  {
+   "tool": "submit_proposal",
+   "input": {
+    "decision": "hold",
+    "headline": "Invoiced as EUR 1,483.20, but order PO-7081 was agreed in GBP",
+    "explanation": "Halcyon Tableware billed in euros, while the order and the supplier record are both in pounds. The unit prices show the same figures (6.20 and 4.10), and all 288 plates were received, so only the currency is in question. Hold payment until the supplier sends a corrected invoice in GBP or explains why it billed in EUR.",
+    "accounts": [],
+    "supplierMessage": {
+     "subject": "Invoice HT-26-0318: currency differs from order PO-7081",
+     "body": "Hello,\n\nThank you for invoice HT-26-0318 dated 4 December 2026, for EUR 1,483.20.\n\nOur order PO-7081 was agreed in GBP, at 6.20 per dinner plate and 4.10 per side plate. Your invoice shows the same figures in EUR.\n\nCould you please send a corrected invoice in GBP? If you intended to bill in EUR, please reply and tell us why.\n\nThe invoice is on hold until we hear from you.\n\nKind regards,\nAccounts payable\nFernhollow Hotels"
+    }
+   },
+   "output": {
+    "submitted": true,
+    "failedChecks": [
+     {
+      "title": "Invoiced in EUR, ordered in GBP",
+      "detail": "Order PO-7081 was agreed in GBP. The figures look the same but are not worth the same."
+     }
+    ]
+   },
+   "outcome": "ok",
+   "waitedMs": 4420
+  }
+ ]
+}
