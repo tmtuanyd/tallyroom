@@ -58,7 +58,7 @@ The largest element on the review page is the invoice image. Loading it with hig
 | Changed bank details | Always a finding. A manager confirms through the phone number on file, and somebody else approves. Messages go only to the address on file |
 | Calling the API directly | Role, limits and open findings are checked again inside the transaction |
 | Reading someone else's copy | Every query is limited to the workspace. Tokens are 256-bit, in an HttpOnly cookie, and stored only as hashes |
-| Requests from another site | `SameSite=Lax` cookie, and no GET request changes anything |
+| Requests from another site | `SameSite=Lax` cookie, and no GET request changes existing data |
 | Script injection | React escaping and a CSP with a nonce for each request |
 | Formulas in the CSV export | Cells that start like a formula are escaped |
 | Running up costs | Live runs limited per visitor and day, workspaces per address and in total, MCP calls per hour |
@@ -71,6 +71,7 @@ The address limit trusts `X-Forwarded-For`, so the app must sit behind a proxy t
 - The direct Claude API driver has only been tested against a local stand-in.
 - The Docker image has never been built. The standalone server inside it was started and used without Docker.
 - CI has not run yet, because the repository is not on GitHub. The same steps pass locally.
+- `npm audit` reports four high findings, all inside the Prisma command line tool (`effect`, `mysql2`). The only fix offered is a prerelease of Prisma 8. The running app does not load them.
 - Checked in Chromium only, and not with a screen reader.
 - One page per invoice. Tax rules cover UK rates and foreign suppliers without VAT, nothing more.
 - Exchange rates are fixed sample values.

@@ -68,6 +68,6 @@ More in [docs/architecture.md](docs/architecture.md).
 
 Longer list in [docs/quality.md](docs/quality.md). Work items and their status in [docs/tasks.md](docs/tasks.md).
 
-## Thanks
+## Credits
 
-The review layout owes a lot to the way [Ramp](https://ramp.com) and [Mercury](https://mercury.com) put a document next to its data, and the colours come from carbonless invoice pads. Fonts and icons are in [CREDITS.md](CREDITS.md). [MIT licence](LICENSE).
+The colours come from carbonless order pads: white invoice, yellow order, pink delivery note. Fonts and icons are listed in [CREDITS.md](CREDITS.md). [MIT licence](LICENSE).
