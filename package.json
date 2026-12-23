@@ -46,6 +46,7 @@
     "eslint-config-next": "^16.5.3",
     "pdf-lib": "^1.17.1",
     "pdfjs-dist": "^6.5.438",
+    "playwright-core": "1.65.1",
     "prisma": "^7.10.1",
     "sharp": "^0.35.6",
     "tailwindcss": "^4.3.5",
@@ -56,6 +57,7 @@
   "allowScripts": {
     "esbuild@0.28.2": true,
     "@embedded-postgres/darwin-arm64@18.7.0-beta.19": true,
+    "@embedded-postgres/linux-x64@18.7.0-beta.19": true,
     "@prisma/engines@7.10.1": true,
     "prisma@7.10.1": true
   },
@@ -71,6 +73,8 @@
     "test:db": "tsx scripts/with-db.ts --db=tallyroom_test vitest run --project database",
     "test:e2e": "tsx scripts/with-db.ts --db=tallyroom_e2e playwright test",
     "samples": "tsx scripts/samples/generate.ts",
-    "eval": "tsx scripts/eval.ts"
+    "eval": "tsx scripts/eval.ts",
+    "explain": "tsx scripts/with-db.ts --db=tallyroom_explain tsx scripts/explain.ts",
+    "vitals": "tsx scripts/vitals.ts"
   }
 }

@@ -42,7 +42,7 @@ export function DocumentPane({
   return (
     <div ref={scroller} className="relative bg-desk px-4 py-5 overflow-y-auto max-lg:h-[42dvh] max-lg:border-b lg:sticky lg:top-14 lg:h-[calc(100dvh-3.5rem)] lg:px-9 lg:py-8">
       <div className="mx-auto max-w-[52rem]">
-        <PageImage src={invoice.document.page} alt={`Invoice from ${name}`}>
+        <PageImage src={invoice.document.page} alt={`Invoice from ${name}`} isUrgent>
           {extraction &&
             placesOf(extraction).map(({ place, box }, index) => {
               const isFocused = focus.includes(place);

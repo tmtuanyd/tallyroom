@@ -38,3 +38,18 @@ test("nothing overflows sideways on a phone", async ({ page }) => {
     expect(await overflow(), view).toBe(0);
   }
 });
+
+test("scripts stay within their budget", async ({ page }) => {
+  const budgetKb = { "/": 240, "/evaluation": 240 };
+  for (const [path, budget] of Object.entries(budgetKb)) {
+    await page.goto(path, { waitUntil: "networkidle" });
+    const bytes = await page.evaluate(() =>
+      performance
+        .getEntriesByType("resource")
+        .filter(({ name }) => name.endsWith(".js"))
+        .reduce((total, entry) => total + (entry as PerformanceResourceTiming).encodedBodySize, 0),
+    );
+    console.log(`${path}: ${Math.round(bytes / 1024)} kB of script`);
+    expect(bytes / 1024, path).toBeLessThan(budget);
+  }
+});

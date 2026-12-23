@@ -14,7 +14,7 @@ export type LiveRun = {
   error: string | null;
 };
 
-const IDLE: LiveRun = { phase: "idle", run: null, current: null, notice: null, error: null };
+export const IDLE: LiveRun = { phase: "idle", run: null, current: null, notice: null, error: null };
 
 export function reduceRun(state: LiveRun, event: RunEvent | { type: "requested" } | { type: "lost"; message: string }): LiveRun {
   switch (event.type) {
