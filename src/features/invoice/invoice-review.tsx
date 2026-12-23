@@ -120,8 +120,8 @@ export function InvoiceReview({
           <Pager neighbours={neighbours} />
           <div className="mt-3 flex items-start justify-between gap-4">
             <div className="min-w-0">
-              <h1 className="text-2xl max-sm:text-xl">{supplier?.name ?? header?.supplierName.value ?? sender}</h1>
-              <p className="figures mt-0.5 text-soft">
+              <h1 className="text-2xl max-sm:text-xl">{supplier?.name ?? header?.supplierName.value ?? "New invoice"}</h1>
+              <p className="figures mt-0.5 [overflow-wrap:anywhere] text-soft">
                 {header?.invoiceNumber.value ?? `From ${sender}`}
                 {header?.dueDate.value && `, due ${formatDate(header.dueDate.value)}`}
               </p>
