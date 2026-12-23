@@ -15,7 +15,7 @@ The work as it was split up, with how each part was checked. "Done" means built 
 | Audit log | Same transaction as the change, cannot be updated, pages do not skip or repeat | `workspace.test.ts` | Done |
 | Private workspace per visitor | Isolated, expires, limited in number | `workspace.test.ts` | Done |
 | MCP server | Read-only tools from the same definitions | `mcp.spec.ts`, SDK client over HTTP | Done |
-| Production image | Builds and starts, migrations separate | CI job `container` | Done, not deployed |
+| Production image | Builds and starts, migrations separate | CI job `container`; the public demo does not use it | Done |
 
 ## Frontend
 

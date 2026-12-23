@@ -69,7 +69,7 @@ The address limit trusts `X-Forwarded-For`, so the app must sit behind a proxy t
 ## Known limits
 
 - The direct Claude API driver has only been tested against a local stand-in.
-- The Docker images have only run in CI, which migrates an empty database and opens the app. Nothing has been deployed.
+- The Docker images have only run in CI, which migrates an empty database and opens the app. The public demo runs on Vercel with a Neon database, without a container and without an API key.
 - `npm audit` reports four high findings, all inside the Prisma command line tool (`effect`, `mysql2`). The only fix offered is a prerelease of Prisma 8. The running app does not load them.
 - Checked in Chromium only, and not with a screen reader.
 - One page per invoice. Tax rules cover UK rates and foreign suppliers without VAT, nothing more.

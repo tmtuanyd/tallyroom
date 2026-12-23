@@ -4,6 +4,8 @@ An AI agent reads supplier invoices, checks each one against the purchase order 
 
 A personal project with invented companies and generated invoices. No clients, no real data.
 
+**Live demo: <https://tallyroom-ashy.vercel.app>**
+
 ![An invoice next to what the agent found: six boxes billed but not received](docs/images/review.webp)
 
 ## What to look at
