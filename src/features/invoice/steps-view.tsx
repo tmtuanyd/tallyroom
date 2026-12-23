@@ -68,7 +68,7 @@ function Provenance({ run }: { run: Run }) {
       <p className="font-semibold">{mode === "recorded" ? "Recorded run" : "Live run"}</p>
       <p className="mt-0.5 text-sm text-soft">
         {mode === "recorded"
-          ? "The model’s answers were recorded from a real run. The tools below run again, on your copy of the data."
+          ? "The model’s answers were recorded from a real run and play back faster than it was. The tools run again, on your copy of the data."
           : "The model is answering now."}{" "}
         <span className="figures">
           {model}
