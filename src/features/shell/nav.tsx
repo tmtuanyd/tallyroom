@@ -9,7 +9,7 @@ const PLACES = [
   { href: "/ledger", label: "Ledger", icon: BookOpenCheck },
   { href: "/audit", label: "Audit log", icon: History },
   { href: "/evaluation", label: "Evaluation", icon: Gauge },
-  { href: "/connections", label: "Connections", icon: Plug },
+  { href: "/connections", label: "Connect", icon: Plug },
 ] as const;
 
 export function Nav({ className, layout }: { className: string; layout: "bar" | "tabs" }) {
